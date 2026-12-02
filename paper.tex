@@ -1,0 +1,493 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,array,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dbar}{\mathchar'26\mkern-12mu d}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vtag}{\textup{\texttt{[verified calculation]}}}
+\newcommand{\ctag}{\textup{\texttt{[consistent]}}}
+\newcommand{\mtag}{\textup{\texttt{[model-dependent / speculative]}}}
+
+\title{4D Schwarzschild--de Sitter Multipole Anti-Scrambling and Clock-Bandwidth Bounds on Crossed-Product Non-Traciality}
+\author{Ronak Patel (Avon Labs)}
+\date{}
+\hypersetup{
+  pdfauthor={Ronak Patel (Avon Labs)},
+  pdftitle={4D Schwarzschild-de Sitter Multipole Anti-Scrambling and Clock-Bandwidth Bounds on Crossed-Product Non-Traciality}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Scrambling-time gravitational shockwaves on cosmological horizons of four-dimensional Schwarzschild--de Sitter ($\mathrm{SdS}_4$) black holes produce time advances (anti-scrambling) that obstruct Kubo--Martin--Schwinger (KMS) analyticity and Hartle--Hawking traciality of static-patch crossed-product algebras. While previous algebraic analyses focused on two-dimensional chiral models or the boundary limits of $\mathrm{SdS}_4$ (near-empty de Sitter dipole recoil and near-Nariai monopole dominance), we establish the complete four-dimensional multipole phase diagram, operator-valued $S^2$ modular-inclusion criteria, rotational-frame splitting, and quantitative clock-bandwidth bounds on crossed-product non-traciality across the entire sub-Nariai moduli space $\xi := r_b/r_c \in (0,1)$. First, solving $(-\nabla_{S^2}^2 - \mu(\xi))G_\mu = \delta_{S^2}$ with $\mu(\xi) = (1-\xi)(2+\xi)/(1+\xi+\xi^2) \in (0,2)$ yields the closed-form Legendre kernel $G_\mu(\cos\Theta) = -P_{\nu(\xi)}(-\cos\Theta)/(4\sin(\pi\nu(\xi)))$, proving a sharp two-horizon dichotomy: on the cosmological horizon $H_c^\pm$, the monopole $\ell=0$ is the unique anti-scrambling mode ($x_0^{(c)} < 0 < x_\ell^{(c)}$ for all $\ell \ge 1$), whereas on the black-hole horizon $H_b^\pm$ ($\mu_b(\xi) \in (-1,0)$) the Mehler--elliptic--Legendre kernel $G_{\mu_b}(\cos\Theta)$ is strictly positive for all $\ell \ge 0$ and all $\Theta \in (0,\pi]$. We prove strict monotonicity and uniqueness of the critical scrambling angle $\Theta_*(\xi) \in (0,\pi/2)$, derive exact asymptotics through next-to-next-to-leading order---$\Theta_*(\xi) = \frac{\pi}{2} - \xi - (\frac{7}{3}-2\ln 2)\xi^2 + \mathcal{O}(\xi^3)$ as $\xi\to 0^+$ and $\Theta_*(\xi) = \frac{2}{\sqrt{e}}e^{-1/(2\mu(\xi))}[1 + \frac{1}{2}\mu + (\zeta(3)-\frac{7}{8})\mu^2 + \mathcal{O}(\mu^3)]$ as $\xi\to 1^-$---and establish a topological dimensional contrast with conical $\mathrm{dS}_3$, where the scrambling cap vanishes identically for $\alpha \le \pi$. Second, resolving the 4D angular-smearing structure via the Sobolev norm hierarchy $M_{L^2} \le M_{H^{-1/2}} \le M_{H^{-1}}$, we prove that within the pencil-factorized GNS subspace $\mathcal{H}(R_A,R_B)$ under the ultra-local null hyperspace formalism, uniform scrambling caps ($d_{\max}(R_A,R_B) < \Theta_*(\xi)$) preserve Borchers--Wiesbrock half-sided modular inclusions (HSMI), KMS analyticity, and Hartle--Hawking traciality, while antipodal separation ($d_{\min} > \Theta_*(\xi)$) or straddling caps break uniform HSMI. Third, we distinguish the $s$-wave Kaluza--Klein matter truncation (where $\delta|_{s\text{-wave}} = x_0^{\mathrm{eff}}(\xi)P_U P_V$ is strictly anti-scrambling for all $\xi\in(0,1)$) from untruncated 4D Haar averaging (which retains $\ell\ge 1$ ANEC variance fluctuations), contrast $SO(3)$-covariant multipole splitting, and prove exponential split-wedge black-hole amplification $\kappa_{\mathrm{sh}}^{(b)}/\kappa_{\mathrm{sh}}^{(c)} = e^{(\kappa_b-\kappa_c)T} \to \infty$. Fourth, deriving the exact normalized trace defect $\mathcal{R}_{\mathrm{Tr}}(x;a)$ directly from the energy-basis crossed-product OTOCs, we prove universal anti-Hermiticity ($\operatorname{Re}\mathcal{R}_{\mathrm{Tr}} = 0$), thermal $\bar{E}$-factorization, the closed-form Tricomi/Whittaker/Laguerre sharp-time instanton limit ($-2\pi i(4/|x|)e^{-4/|x|}$ at $h_A=h_B=\frac{1}{2}$) together with its exact $1/a$ crossover threshold $|x|_c = 8/(5+\sqrt{13}) \approx 0.9296$, the master Lambert-$W$ saddle action $S_{\mathrm{eff}}(x;a) = 2a W_0(\frac{1}{a|x|})^2 + 4a W_0(\frac{1}{a|x|})$ (implying $\mathcal{O}(e^{-(2a-\varepsilon)(\ln|x|)^2})$ and showing why naive $e^{-2a(\ln|x|)^2}$ fails super-polynomially), the resonant clock-bandwidth maximum at $\sigma_E^{\max} = [2(-\ln|x|+c_{h_A,h_B})]^{-1}$, and sharp bounds for band-limited, CLPW positive-energy ($\theta(E)$, with exact $D_{\mathrm{HH}}(1)=16(\ln 2)^2$ and shifted inverse-quartic tail), and all three Han--Hu heavy-clock formulations (identifying the single-slot trace-swap threshold $\alpha_c = \frac{1}{2}$ vs.\ convergent outer-slot expectations $\omega_\alpha$). All $33$ symbolic and high-precision numerical checks in \texttt{verify.py} pass with zero skipped assertions.
+\end{abstract}
+
+\section{Introduction, Locked Conventions, and Limitations}\label{sec:intro}
+
+In the perturbative $G_N \to 0$ regime at $O(1)$ static-patch times, dressing local quantum field theory observables to a gravitating observer's clock converts the Type $\mathrm{III}_1$ cosmological horizon algebra into a Type $\mathrm{II}_1$ von Neumann crossed product equipped with a unique finite tracial state---the maximal-entropy Hartle--Hawking state \cite{CLPW22,CP24,CX25,HH26}. Recent analyses of scrambling-time gravitational shockwaves in de Sitter and Schwarzschild--de Sitter ($\mathrm{SdS}_4$) spacetimes \cite{CK26,CSTY26,HZ26,MNX26} have demonstrated that this perturbative Type $\mathrm{II}_1$ tracial picture breaks down once $G_N e^{2\pi T/\beta_c}$ is held fixed: unlike asymptotically AdS or black-hole horizons, where null energy produces strictly positive Shapiro time delays (scrambling), cosmological horizon shockwaves generate time advances (anti-scrambling), violating KMS analyticity and Hartle--Hawking trace cyclicity by non-perturbative effects vanishing faster than every power of the shockwave coupling $|x|$.
+
+Four structural problems in four-dimensional $\mathrm{SdS}_4$ anti-scrambling and observer clock algebras have remained open:
+\begin{enumerate}
+\item \emph{Exact 4D $\mathrm{SdS}_4$ multipole phase diagram and two-horizon contrast.} Classical $\mathrm{SdS}_4$ shockwave geometry and the linearized transverse shift equation $(-\nabla_{S^2}^2 + c)f = k\,\delta$ were derived by Sfetsos \cite[\S 4, Eqs.~(4.9)--(4.11), p.~15]{Sfe95}, who observed monotonicity and a classical sign-change angle ($\theta_0 \approx 61.59^\circ$ at $c=-1$). Cui and Kolchmeyer \cite[\S 2.1, Eqs.~(2.20)--(2.37)]{CK26} formulated the double-scaled 4D eikonal S-matrix and extracted its two endpoints: $\ell=1$ observer recoil ($\xi \to 0^+$) and $\ell=0$ near-Nariai anti-scrambling ($\xi \to 1^-$), noting below \cite[Eq.~(2.37)]{CK26} that away from the Nariai limit the S-matrix mixes angular-momentum sectors. Establishing the exact closed-form Legendre and black-hole Mehler--elliptic--Legendre Green's functions across $\xi \in (0,1)$, the exact two-end asymptotics of the critical scrambling curve $\Theta_*(\xi)$, and the qualitative contrast with 3D conical $\mathrm{dS}_3$ \cite[App.~C.2]{CK26} completes the 4D eikonal geometry.
+\item \emph{Operator-valued $S^2$ angular-smearing obstruction and 4D Wiesbrock inclusions.} In \cite[\S 3.2.1, p.~33]{CK26}, the authors observed that the 4D angular smearing kernel makes the algebraic properties of local ANEC operators $P_A(\Omega), P_B(\Omega')$ difficult to exploit directly, motivating specialization to 2D. Lifting the classical kernel to commuting horizon ANEC algebras on $C^\infty_c(S^2)$ resolves this obstruction via Sobolev continuity and gravitational Borchers--Wiesbrock half-sided modular inclusions (HSMI) \cite{PT25,CF26}, pinpointing the exact subspace and angular-diameter boundary separating tracial scrambling caps from KMS-violating antipodal separations.
+\item \emph{$s$-Wave truncation, $SO(3)$-covariant multipole frames, and split-wedge two-horizon competition.} Clarifying how $s$-wave Kaluza--Klein matter truncation differs from Haar averaging $\Pi_{SO(3)}$ in untruncated 4D QFT, how directional orientation reference frames \cite{CX25,KKS26} separate the anti-scrambling $\ell=0$ monopole from scrambling $\ell \ge 1$ multipoles, and how the black-hole horizon $H_b^\pm$ competes with $H_c^\pm$ in the split-wedge Hilbert space \cite{CP24} resolves the role of rotational symmetry and black-hole clocks.
+\item \emph{Quantitative finite-$x$ non-traciality, Lambert-$W$ saddle action, bandwidth resonance, and physical clock bounds.} While \cite[Eq.~(3.127)]{CK26} proved all-orders perturbative vanishing $\Delta_{\mathrm{Tr}}(g) = \mathcal{O}(|x|^{N+1})$ for Gaussian energy filters, determining the exact finite-$x$ magnitude, clock-bandwidth dependence $\sigma_E = \sqrt{a}$, sharp-time $a\to\infty$ behavior, and impact of physical bounded-from-below CLPW \cite{CLPW22} and heavy-clock Han--Hu \cite{HH26} projections yields quantitative control over observable crossed-product non-traciality.
+\end{enumerate}
+
+\subsection{Locked Conventions and Attribution Boundary}\label{subsec:conventions}
+
+We set $\hbar = c = k_B = 1$, $G_N > 0$, and $\Lambda = 3/\ell_{\mathrm{dS}}^2 > 0$ (restoring $[M,L,T]$ dimensions explicitly in \texttt{verify.py}, \texttt{M1}). The $\mathrm{SdS}_4$ lapse function \cite[Eqs.~(2.1)--(2.3)]{CK26} is
+\begin{equation}\label{eq:sds-lapse}
+  f(r) = 1 - \frac{\Lambda}{3}r^2 - \frac{2G_N M}{r} = -\frac{\Lambda}{3r}(r - r_0)(r - r_b)(r - r_c), \qquad r_0 < 0 < r_b < \Lambda^{-1/2} < r_c < \ell_{\mathrm{dS}},
+\end{equation}
+parameterized by the dimensionless horizon ratio $\xi := r_b / r_c \in (0, 1)$, with cosmological and black-hole spectral shifts $\mu(\xi) := \Lambda r_c^2 - 1 \in (0, 2)$ and $\mu_b(\xi) := \Lambda r_b^2 - 1 \in (-1, 0)$, Legendre degree $\nu(\xi) := -\frac{1}{2} + \sqrt{\frac{1}{4} + \mu(\xi)} \in (0, 1)$, and double-scaled shockwave coupling $\kappa_{\mathrm{sh}}^{(c)} := 16\pi G_N e^{2\pi T/\beta_c}$ \cite[Eq.~(2.16)]{CK26}. Following \cite[p.~17]{CK26}, the cosmological horizon halves are labeled $H_c^+ := \{V = 0,\, U > 0\}$ (hosting early-time $A$-fields) and $H_c^- := \{U = 0,\, V < 0\}$ (hosting late-time $B$-fields), with negative-semidefinite ANEC densities $P_A(\Omega) := -r_c^2\int_{-\infty}^\infty \dd U\,T_{UU}(U,0,\Omega)$ and $P_B(\Omega') := -r_c^2\int_{-\infty}^\infty \dd V\,T_{VV}(0,V,\Omega')$ \cite[Eq.~(2.18), p.~34]{CK26}.
+
+In Section~\ref{sec:pillar4}, we adopt the modular-time units $\beta_c = 2\pi$ of \cite[\S\S 2.2--3.3]{CK26} (so dimensionless clock energy width $\sigma_E = \sqrt{a}$ corresponds to physical width $\sigma_E^{\mathrm{phys}} = \frac{2\pi}{\beta_c}\sqrt{a}$), Fourier measure $\dbar k := \dd k/(2\pi)$, effective single-channel coupling $x \in \R$ ($x > 0$ scrambling, $x < 0$ anti-scrambling), and Gaussian filters $g_i(E_i) = e^{-(E_i - E_0)^2/(2a)}$. Converting Han and Hu's convention $\beta_{\mathrm{dS}} = 1$ \cite[p.~9, below Eq.~(37)]{HH26} via $\hat\pi = 2\pi E$ yields the normalized heavy-clock density $f_\alpha(E) = 2\pi\alpha e^{2\pi(1-\alpha)E}\theta(E)$ ($\alpha \in (0,1]$). While \cite[\S 2.2.1, p.~18, fn.~25]{CK26} considers bosonic chiral primaries $h \in \Z_{\ge 0}$, all energy-basis expressions are analytic in $h_A, h_B > 0$; we use $h_A = h_B = \frac{1}{2}$ as an analytic half-integer benchmark and verify bosonic $(1,1)$ and mixed $(\frac{1}{2},1)$, $(\frac{3}{2},\frac{3}{2})$ primaries explicitly. Classical shockwave geometry and the linearized $\mathrm{SdS}_4$ equation are credited to \cite{Sfe95,PG97,GW00,BH98,CK26}; our new results are the closed-form Legendre/Mehler analysis, exact NNLO asymptotics, 3D-vs.-4D dichotomy, 4D operator-valued HSMI criteria, multipole crossed-product split, and exact finite-$x$ / clock-bandwidth trace-defect theorems.
+
+\subsection{Status and Limitations}\label{subsec:status-limitations}
+
+\begin{enumerate}
+\item \emph{Pre-review status:} This manuscript is a pre-review technical report and \textbf{has not been peer reviewed}. All comparisons with external preprints and published articles (Remark~\ref{rem:ck-sign} and Appendix~\ref{app:comparisons}) reflect evaluations under our locked conventions (\S\ref{subsec:conventions}) and are flagged collegially for the respective authors' confirmation.
+\item \emph{Symbolic and numerical verification scope:} All algebraic identities, dimensional checks, 50--65 digit Legendre/Mehler projections, critical scrambling angles, Sobolev norm hierarchies, sharp-cap vs.\ smooth-mollifier tests, direct 4D energy-basis integrations, Tricomi/Whittaker/Laguerre limits, $1/a$ undershoot coefficients, Lambert-$W$ saddle actions, resonant peaks, band-limited/CLPW bounds, and 15-ray Han--Hu cone tests are verified deterministically in \texttt{verify.py} (\texttt{SymPy}, 45--65 digit \texttt{mpmath}, and \texttt{SciPy}; $33 / 33$ assertions passed, $0$ failures, $0$ skipped assertions, bit-for-bit reproducible across repeated runs).
+\item \emph{Epistemic tags:} Every statement carries an explicit tag: \vtag{} for exact analytical derivations cross-checked symbolically and numerically in \texttt{verify.py}; \ctag{} for operator-algebraic consequences rigorously consistent with AQFT/Tomita--Takesaki axioms under stated physical hypotheses; and \mtag{} for extrapolations beyond linearized double-scaled eikonal gravity, ultra-local null pencils, $s$-wave matter truncation, or fixed-frame/Abelian-Cartan reference frames.
+\item \emph{Physical and EFT assumptions:} Our 4D HSMI preservation theorem (Theorem~\ref{thm:hsmi}) relies on the ultra-local null hyperspace formalism \cite[p.~18]{CK26} restricted to the pencil-factorized GNS subspace $\mathcal{H}(R_A,R_B)$ with $L^2(S^2)$ null-energy fibers and $C^\infty_c$ mollifiers; extensions to interacting 4D CFTs with transverse vacuum entanglement across $\partial R_B$ are \mtag. In Theorem~\ref{thm:so3}, exact reduction to the 1D monopole phase holds in the $s$-wave Kaluza--Klein matter truncation (and for expectation-value averaged shifts), whereas untruncated 4D Haar averaging retains $\ell \ge 1$ ANEC variance fluctuations; extrapolating 1D trace-defect formulas to untruncated 4D QFT, dynamical non-Abelian finite-spin $SO(3)$ QRFs \cite{CX25}, or non-equilibrium two-horizon evaporation ($T_b > T_c$, \cite[fn.~19]{CK26}, \cite{STW26}) is \mtag. In Section~\ref{sec:pillar4}, $h_A = h_B = \frac{1}{2}$ serves as an analytic half-integer benchmark complementing bosonic weights $h \in \Z_{\ge 1}$ \cite[fn.~25]{CK26}.
+\end{enumerate}
+
+\section{Exact 4D \texorpdfstring{$\mathrm{SdS}_4$}{SdS4} Multipole Kernel, Two-Horizon Dichotomy, and Critical Scrambling Curve}\label{sec:pillar1}
+
+\begin{theorem}[Two-Horizon Dichotomy and Legendre/Mehler Kernels \vtag]\label{thm:two-horizon}
+For the $\mathrm{SdS}_4$ spacetime \eqref{eq:sds-lapse} with $\xi = r_b/r_c \in (0,1)$, $\mu(\xi) = \Lambda r_c^2 - 1$, and $\mu_b(\xi) = \Lambda r_b^2 - 1$:
+\begin{enumerate}
+\item \emph{Exact two-horizon identities:}
+\begin{align}
+  r_0 &= -(1+\xi)r_c, \qquad \Lambda r_c^2 = \frac{3}{1+\xi+\xi^2} \in (1,3), \qquad \frac{2G_N M}{r_c} = \frac{\xi(1+\xi)}{1+\xi+\xi^2}, \label{eq:hor-alg1}\\
+  \mu(\xi) &= \frac{(1-\xi)(2+\xi)}{1+\xi+\xi^2} \in (0,2), \qquad \mu_b(\xi) = -\frac{(1-\xi)(1+2\xi)}{1+\xi+\xi^2} \in (-1,0), \label{eq:hor-alg2}\\
+  \kappa_c &= \frac{\mu(\xi)}{2r_c}, \qquad \beta_c = \frac{4\pi r_c}{\mu(\xi)}, \qquad \Delta S_c := \frac{\pi r_c^2}{G_N} - \frac{\pi}{\Lambda G_N} = \frac{\pi\,\mu(\xi)}{\Lambda G_N}, \label{eq:hor-alg3}\\
+  \kappa_b &= \frac{|\mu_b(\xi)|}{2r_b}, \qquad \frac{\kappa_b}{\kappa_c} = \frac{2\xi+1}{\xi(\xi+2)} > 1, \qquad \kappa_b - \kappa_c = \frac{(1-\xi)^2(1+\xi)}{2r_c\xi(1+\xi+\xi^2)} > 0. \label{eq:hor-alg4}
+\end{align}
+\item \emph{Cosmological vs.\ black-hole multipole spectra:} On $H_c^\pm$ \cite[Eq.~(2.28)]{CK26} and on $H_b^\pm$ (with the observer boundary $r_{\mathrm{Obs}}$ removed in the split-wedge space \cite[Eq.~(3.20)]{CP24}, cf.\ \cite[Eq.~(4.10)]{Sfe95}), expanding the eikonal phase in orthonormal spherical harmonics $Y_{\ell m}(\Omega)$ gives
+\begin{equation}\label{eq:multipole-spec}
+  x_\ell^{(c)}(\xi) := \frac{\kappa_{\mathrm{sh}}^{(c)}}{\ell(\ell+1) - \mu(\xi)}, \qquad x_\ell^{(b)}(\xi) := \frac{\kappa_{\mathrm{sh}}^{(b)}}{\ell(\ell+1) + |\mu_b(\xi)|}.
+\end{equation}
+Because $0 < \mu(\xi) < 2$ and $|\mu_b(\xi)| \in (0,1)$ for all $\xi \in (0,1)$, on $H_c^\pm$ the monopole $x_0^{(c)}(\xi) = -\kappa_{\mathrm{sh}}^{(c)}/\mu(\xi) < 0$ is the \textbf{unique} anti-scrambling channel while $x_\ell^{(c)}(\xi) > 0$ for every $\ell \ge 1$; on $H_b^\pm$, $x_\ell^{(b)}(\xi) > 0$ for \textbf{all} $\ell \ge 0$ (including $\ell = 0$).
+\item \emph{Closed-form Legendre and Mehler/elliptic Green's functions:} For $\mu \notin \{\ell(\ell+1) : \ell \in \Z_{\ge 0}\}$ and $\nu := -\frac{1}{2} + \sqrt{\frac{1}{4}+\mu}$, the unique distributional fundamental solution to $(-\nabla_{S^2}^2 - \mu)G_\mu(\Omega\cdot\Omega') = \delta_{S^2}(\Omega,\Omega')$ is
+\begin{equation}\label{eq:G-legendre}
+  G_\mu(\cos\Theta) = \sum_{\ell=0}^\infty \frac{2\ell+1}{4\pi}\frac{P_\ell(\cos\Theta)}{\ell(\ell+1)-\mu} = -\frac{P_\nu(-\cos\Theta)}{4\sin(\pi\nu)}, \qquad \Theta = \arccos(\Omega\cdot\Omega') \in (0,\pi].
+\end{equation}
+On $H_c^\pm$ ($\nu(\xi)\in(0,1)$), $G_\mu$ exhibits the collinear logarithmic singularity and finite negative antipodal value
+\begin{align}
+  G_\mu(\cos\Theta) &\underset{\Theta\to 0^+}{=} -\frac{1}{2\pi}\ln\!\left(\frac{\Theta}{2}\right) - \frac{1}{2\pi}\!\left(\gamma_E + \psi(\nu+1) + \frac{\pi}{2}\cot(\pi\nu)\right) + \mathcal{O}(\Theta^2\ln\Theta), \nonumber\\
+  G_\mu(-1) &= -\frac{1}{4\sin(\pi\nu)} < 0. \label{eq:G-collinear-anti}
+\end{align}
+On $H_b^\pm$ ($\mu = \mu_b(\xi) \in (-1,0)$), setting $\xi_0 := \frac{1+\sqrt{13}}{6} \approx 0.767592$ (the unique root of $|\mu_b(\xi_0)| = \frac{1}{4}$), $G_{\mu_b}(\cos\Theta)$ is strictly positive on $(0,\pi]$ with the three exact real branches
+\begin{equation}\label{eq:G-bh}
+  G_{\mu_b}(\cos\Theta) = \begin{cases}
+    +\dfrac{P_{-1/2+i\tau_b}(-\cos\Theta)}{4\cosh(\pi\tau_b)} > 0, & \xi \in (0,\xi_0), \quad \tau_b := \sqrt{|\mu_b(\xi)| - \tfrac{1}{4}}, \\[8pt]
+    +\dfrac{1}{2\pi}\,K\!\left(\cos\dfrac{\Theta}{2}\right) > 0, & \xi = \xi_0, \quad \nu_b = -\tfrac{1}{2}, \\[8pt]
+    -\dfrac{P_{\nu_b}(-\cos\Theta)}{4\sin(\pi\nu_b)} > 0, & \xi \in (\xi_0, 1), \quad \nu_b = -\tfrac{1}{2} + \sqrt{\tfrac{1}{4}-|\mu_b(\xi)|},
+  \end{cases}
+\end{equation}
+where $K(k)$ is the complete elliptic integral of the first kind.
+\item \emph{Recovery of the boundary limits of \cite{CK26}:} As $\xi \to 0^+$, $2 - \mu(\xi) = \frac{6G_N M}{\ell_{\mathrm{dS}}}(1+\mathcal{O}(\xi))$ isolates the $\ell=1$ pole, giving $G_\mu(\cos\Theta) = \frac{\ell_{\mathrm{dS}}}{8\pi G_N M}\cos\Theta + \mathcal{O}(1)$ and recovering the recoil phase \cite[Eq.~(2.32)]{CK26}. As $\xi \to 1^-$, the $\ell=0$ pole gives $G_\mu(\cos\Theta) = -\frac{1}{4G_N\Lambda\Delta S_c} + \mathcal{O}(1)$, recovering the near-Nariai phase \cite[Eq.~(2.37)]{CK26}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $r f(r) = -\frac{\Lambda}{3}(r-r_0)(r-r_b)(r-r_c)$ and matching powers of $r$ yields \eqref{eq:hor-alg1}--\eqref{eq:hor-alg4} identically (\texttt{verify.py}, \texttt{M1}), with $\mu'(\xi) = -3(1+2\xi)/(1+\xi+\xi^2)^2 < 0$ on $[0,1]$, establishing the spectral signs in \eqref{eq:multipole-spec}. For $\Theta \in (0,\pi]$, $(-\nabla_{S^2}^2 - \mu)g(\cos\Theta) = 0$ is Legendre's equation; regularity at the antipode $\Theta = \pi$ selects $g(u) = C P_\nu(-u)$. Using the hypergeometric connection formula $P_\nu(-\cos\Theta) = \frac{\sin(\pi\nu)}{\pi}[\ln(\frac{1-\cos\Theta}{2}) + 2\gamma_E + 2\psi(\nu+1) + \pi\cot(\pi\nu)] + \mathcal{O}(\Theta^2\ln\Theta)$ and integrating $(-\nabla_{S^2}^2-\mu)G_\mu = \delta_{S^2}$ over a geodesic disk $D_\varepsilon$ ($\varepsilon\to 0^+$) fixes $C = -(4\sin(\pi\nu))^{-1}$, proving \eqref{eq:G-legendre}--\eqref{eq:G-collinear-anti}. On $H_b^\pm$, the strictly positive heat-kernel Laplace transform $G_{\mu_b}(\cos\Theta) = \int_0^\infty \dd t\, e^{-|\mu_b|t} K_{S^2}(t;\Theta) > 0$ guarantees strict positivity everywhere; specializing \eqref{eq:G-legendre} across $\xi_0$ with $\sin(-\frac{\pi}{2}+i\pi\tau_b) = -\cosh(\pi\tau_b)$ and $P_{-1/2}(-\cos\Theta) = \frac{2}{\pi}K(\cos\frac{\Theta}{2})$ yields \eqref{eq:G-bh}. Extracting the $\ell=1$ and $\ell=0$ residues of \eqref{eq:G-legendre} gives Part 4.
+\end{proof}
+
+\begin{theorem}[Uniqueness, Monotonicity, NNLO Asymptotics of $\Theta_*(\xi)$, and 3D-vs.-4D Dichotomy \vtag]\label{thm:theta-star}
+For every $\xi \in (0,1)$:
+\begin{enumerate}
+\item $G_{\mu(\xi)}(\cos\Theta)$ is strictly decreasing on $\Theta \in (0,\pi)$, with a unique zero $\Theta_*(\xi) \in (0,\pi/2)$ such that $G_\mu(\cos\Theta) > 0 \iff \Theta \in (0,\Theta_*(\xi))$ and $G_\mu(\cos\Theta) < 0 \iff \Theta \in (\Theta_*(\xi),\pi]$. Moreover, $\Theta_* : (0,1) \to (0,\pi/2)$ is a $C^\infty$ strictly decreasing bijection ($\dd\Theta_*/\dd\xi < 0$), passing through the Sfetsos benchmark $\mu = 1$ ($\xi = (\sqrt{3}-1)/2 \approx 0.366025$, $\nu = (\sqrt{5}-1)/2$) at $\Theta_* = 1.0751313937\text{ rad} \approx 61.6005^\circ$ (compared with $61.59^\circ$ in \cite[p.~15]{Sfe95}).
+\item \emph{Exact two-end asymptotics through NNLO:}
+\begin{align}
+  \Theta_*(\xi) &\underset{\xi\to 0^+}{=} \frac{\pi}{2} - \xi - \left(\frac{7}{3} - 2\ln 2\right)\xi^2 + \mathcal{O}(\xi^3), \label{eq:theta-small-xi}\\
+  \Theta_*(\xi) &= 2\exp\!\left(-\gamma_E - \psi(\nu+1) - \frac{\pi}{2}\cot(\pi\nu)\right)\!\left[1 - \frac{1}{12}\Theta_*^2\bigl(1+\mathcal{O}(\mu)\bigr)\right] \label{eq:theta-digamma}\\
+  &\underset{\xi\to 1^-}{=} \frac{2}{\sqrt{e}}\exp\!\left(-\frac{1}{2\mu(\xi)}\right)\!\left[1 + \frac{1}{2}\mu(\xi) + \left(\zeta(3) - \frac{7}{8}\right)\mu(\xi)^2 + \mathcal{O}(\mu(\xi)^3)\right]. \label{eq:theta-nariai}
+\end{align}
+\item \emph{3D-vs.-4D topological dichotomy:} In 3D conical $\mathrm{dS}_3/\Z_\alpha$ \cite[App.~C.2, Eqs.~(C.30)--(C.31)]{CK26}, the transverse Green's function $f(\Delta\varphi) = \frac{\cos(|\Delta\varphi|-\alpha/2)}{2\sin(\alpha/2)}$ is finite at $\Delta\varphi = 0$, so $x(\Delta\varphi) = -4\pi G_N e^T f(\Delta\varphi)$ admits a scrambling arc $|\Delta\varphi| < \frac{\alpha-\pi}{2}$ only for $\alpha \in (\pi,2\pi)$ and is non-positive everywhere on $S^1_\alpha$ for $\alpha \in (0,\pi]$. In 4D $\mathrm{SdS}_4$, the collinear UV logarithm \eqref{eq:G-collinear-anti} guarantees a strictly non-empty scrambling cap $\Theta < \Theta_*(\xi) > 0$ for every $\xi \in (0,1)$, shrinking non-perturbatively in $\mu(\xi) \propto \Delta S_c$ via \eqref{eq:theta-nariai}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $P_\nu(u) = {}_2F_1(-\nu,\nu+1;1;\frac{1-u}{2})$ yields
+\[
+  P'_\nu(u) = \frac{\nu(\nu+1)}{2}\sum_{n=0}^\infty \frac{(1-\nu)_n(\nu+2)_n}{(2)_n\, n!}\left(\frac{1-u}{2}\right)^n > 0
+\]
+termwise for $\nu\in(0,1)$ and $u\in(-1,1)$, so $\frac{\dd}{\dd\Theta}G_\mu(\cos\Theta) = -\frac{\sin\Theta}{4\sin(\pi\nu)}P'_\nu(-\cos\Theta) < 0$. Since $P_\nu(0) = \sqrt{\pi}/[\Gamma(\frac{1-\nu}{2})\Gamma(1+\frac{\nu}{2})] > 0$, we have $G_\mu(0) < 0$, confining the unique root to $(0,\pi/2)$. For $0 < \nu_1 < \nu_2 < 1$ with roots $u_j = -\cos\Theta_*(\nu_j)$, the Sturm--Picone identity
+\[
+  -(1-u_1^2)P_{\nu_2}(u_1)P'_{\nu_1}(u_1) = (\mu_2-\mu_1)\int_{u_1}^1 P_{\nu_1}(u)P_{\nu_2}(u)\,\dd u
+\]
+forces $u_2 > u_1$, hence $\dd\Theta_*/\dd\xi < 0$. For $\xi\to 0^+$, $\delta := 1-\nu = \xi + \frac{1}{3}\xi^2 + \mathcal{O}(\xi^3)$ and expanding $P_{1-\delta}(-\sin\phi)=0$ ($\phi = \frac{\pi}{2}-\Theta_*$) gives $\phi = \delta + 2(1-\ln 2)\delta^2 + \mathcal{O}(\delta^3)$, yielding \eqref{eq:theta-small-xi} ($c_2 = \frac{7}{3}-2\ln 2 \approx 0.947039$; numerically $c_3 \approx -0.013657$). For $\xi\to 1^-$, setting \eqref{eq:G-collinear-anti} to zero yields \eqref{eq:theta-digamma}, where combining $\ln\sin(\Theta_*/2) = \ln(\Theta_*/2) - \frac{1}{24}\Theta_*^2 + \cdots$ with the $n=1$ hypergeometric connection term $-\frac{1+2\mu}{8}\Theta_*^2$ produces the exact $-\frac{1+3\mu}{12}\Theta_*^2 = -\frac{1}{12}\Theta_*^2(1+\mathcal{O}(\mu))$ relative remainder (verified as $-0.08585\,\Theta_*^2$ at $\xi = 0.99$). Exact cancellation of $\pm\frac{\pi^2}{6}\nu$ gives
+\[
+  -\gamma_E - \psi(1+\nu) - \frac{\pi}{2}\cot(\pi\nu) = -\frac{1}{2\nu} + \zeta(3)\nu^2 + \mathcal{O}(\nu^3) = -\frac{1}{2\mu} - \frac{1}{2} + \frac{1}{2}\mu + (\zeta(3)-1)\mu^2 + \mathcal{O}(\mu^3),
+\]
+whose exponential proves \eqref{eq:theta-nariai}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact 19-point 4D $\mathrm{SdS}_4$ scrambling phase diagram across $\xi = r_b/r_c \in [0.01, 0.99]$ (including the exact $\mu = 1$ benchmark $\xi = (\sqrt{3}-1)/2$), computed to 65 digits in \texttt{verify.py} (\texttt{M1}).}
+\label{tab:phase-diagram}
+\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\xi = r_b/r_c$ & $\mu(\xi)$ & $\mu_b(\xi)$ & $\nu(\xi)$ & $\Theta_*(\xi)$ (deg) & $\Theta_*(\xi)$ (rad) & $G_\mu(-1)$ \\
+\midrule
+$0.010000$ & $1.97000297$ & $-0.99970300$ & $0.98996744$ & $89.421617$ & $1.5607016$ & $-7.9332336$ \\
+$0.020000$ & $1.94002352$ & $-0.99882399$ & $0.97987281$ & $88.832385$ & $1.5504176$ & $-3.9563648$ \\
+$0.050000$ & $1.85035629$ & $-0.99287411$ & $0.94926060$ & $86.999593$ & $1.5184293$ & $-1.5750182$ \\
+$0.100000$ & $1.70270270$ & $-0.97297297$ & $0.89739139$ & $83.727563$ & $1.4613216$ & $-0.7891399$ \\
+$0.150000$ & $1.55863539$ & $-0.94243070$ & $0.84485516$ & $80.182082$ & $1.3994413$ & $-0.5338095$ \\
+$0.200000$ & $1.41935484$ & $-0.90322581$ & $0.79203515$ & $76.359580$ & $1.3327261$ & $-0.4112907$ \\
+$0.250000$ & $1.28571429$ & $-0.85714286$ & $0.73923940$ & $72.254726$ & $1.2610829$ & $-0.3421834$ \\
+$0.300000$ & $1.15827338$ & $-0.80575540$ & $0.68670695$ & $67.860541$ & $1.1843899$ & $-0.3001737$ \\
+$0.366025$ & $1.00000000$ & $-0.73205081$ & $0.61803399$ & $61.600491$ & $1.0751314$ & $-0.2682310$ \\
+$0.400000$ & $0.92307692$ & $-0.69230769$ & $0.58308676$ & $58.170260$ & $1.0152626$ & $-0.2587654$ \\
+$0.500000$ & $0.71428571$ & $-0.57142857$ & $0.48198051$ & $47.222446$ & $0.8241872$ & $-0.2504011$ \\
+$0.600000$ & $0.53061224$ & $-0.44897959$ & $0.38352263$ & $35.010328$ & $0.6110455$ & $-0.2677252$ \\
+$0.700000$ & $0.36986301$ & $-0.32876712$ & $0.28731380$ & $21.805100$ & $0.3805708$ & $-0.3184897$ \\
+$0.750000$ & $0.29729730$ & $-0.27027027$ & $0.23979544$ & $15.148718$ & $0.2643950$ & $-0.3654551$ \\
+$0.800000$ & $0.22950820$ & $-0.21311475$ & $0.19246530$ & $8.900469$ & $0.1553425$ & $-0.4397753$ \\
+$0.850000$ & $0.16618076$ & $-0.15743440$ & $0.14512073$ & $3.747981$ & $0.0654146$ & $-0.5678208$ \\
+$0.900000$ & $0.10701107$ & $-0.10332103$ & $0.09750403$ & $0.687212$ & $0.0119941$ & $-0.8290498$ \\
+$0.950000$ & $0.05170903$ & $-0.05083260$ & $0.04928046$ & $4.5089\times 10^{-3}$ & $7.8695\times 10^{-5}$ & $-1.6212563$ \\
+$0.990000$ & $0.01006700$ & $-0.01003333$ & $0.00996765$ & $1.8793\times 10^{-20}$ & $3.2800\times 10^{-22}$ & $-7.9848812$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Operator-Valued Angular Shift Criteria and 4D Wiesbrock HSMI Phase Boundary}\label{sec:pillar2}
+
+Let $\mathcal{H}_0 = \mathcal{H}_A \otimes \mathcal{H}_B$ be the horizon GNS Hilbert space with cyclic-separating vacuum $|\Omega\rangle = |\Omega_A\rangle \otimes |\Omega_B\rangle$ \cite[\S 3.2]{CK26}. For open regions $R_A, R_B \subset S^2$, let $\mathcal{A}_{0,A}(R_A)$ and $\mathcal{A}_{0,B}(R_B)$ be generated by horizon fields smeared with $C^\infty_c((0,\infty)\times R_A)$ on $H_c^+ = \{V=0, U>0\}$ and $C^\infty_c((-\infty,0)\times R_B)$ on $H_c^- = \{U=0, V<0\}$, respectively, and define the \emph{pencil-factorized GNS subspace}
+\begin{equation}\label{eq:pencil-subspace}
+  \mathcal{H}(R_A, R_B) := \mathcal{H}_A(R_A) \otimes \mathcal{H}_B(R_B), \qquad \mathcal{H}_A(R_A) := \overline{\mathcal{A}_{0,A}(R_A)|\Omega_A\rangle}, \quad \mathcal{H}_B(R_B) := \overline{\mathcal{A}_{0,B}(R_B)|\Omega_B\rangle}.
+\end{equation}
+Under the ultra-local null hyperspace formalism \cite[p.~18]{CK26}, null generators factorize transversely across $S^2$, so $[P_B(\Omega'), b] = 0$ and $P_B(\Omega')|\Omega_B\rangle = 0$ imply $P_B(\Omega')|_{\mathcal{H}_B(R_B)} \equiv 0$ for all $\Omega' \notin \overline{R_B}$. The 4D eikonal phase \cite[Eq.~(2.28)]{CK26} generates physical null coordinate shifts $\Delta\hat{U}_A(\Omega) := \kappa_{\mathrm{sh}}^{(c)}\int_{S^2}\dd\Omega'\,G_\mu(\Omega\cdot\Omega')(-P_B(\Omega'))$ and $\Delta\hat{V}_B(\Omega') := \kappa_{\mathrm{sh}}^{(c)}\int_{S^2}\dd\Omega\,G_\mu(\Omega\cdot\Omega')(-P_A(\Omega))$.
+
+\begin{theorem}[Sobolev Continuity Hierarchy, Pencil-Subspace HSMI Preservation, and Antipodal Breakdown \vtag{} / \ctag]\label{thm:hsmi}
+Let $\xi \in (0,1)$, $\mu = \mu(\xi) \in (0,2)$, and $\Theta_*(\xi) \in (0,\pi/2)$ be the critical angle of Theorem~\ref{thm:theta-star}.
+\begin{enumerate}
+\item \emph{Sobolev operator-norm hierarchy and smooth-mollifier regularity \vtag:} For $F_A, F_B \in C^\infty(S^2)$ with $L^2$-orthonormal coefficients $c_{\ell m}^{(A,B)} = \langle Y_{\ell m}, F_{A,B}\rangle_{L^2(S^2)}$ (noting that $L^1$-normalized probability densities $\int_{S^2} F\,\dd\Omega = 1$ have $c_{00} = 1/\sqrt{4\pi}$), the eikonal bilinear form $\mathcal{Q}_\mu(F_A, F_B) := \int_{S^2\times S^2} F_A(\Omega)G_\mu(\Omega\cdot\Omega')F_B(\Omega')\,\dd\Omega\,\dd\Omega' = \sum_{\ell,m} \overline{c_{\ell m}^{(A)}}c_{\ell m}^{(B)}/(\ell(\ell+1)-\mu)$ extends continuously to $H^{-1}(S^2) \times H^{-1}(S^2)$ with the sharp Sobolev norm hierarchy ($\|F\|_{H^s}^2 := \sum_{\ell,m}(1+\ell(\ell+1))^s|c_{\ell m}|^2$):
+\begin{align}
+  |\mathcal{Q}_\mu(F_A, F_B)| &\le M_{H^s}(\xi)\,\|F_A\|_{H^s}\|F_B\|_{H^s}, \qquad s \in \bigl\{0, -\tfrac{1}{2}, -1\bigr\}, \nonumber\\
+  M_{L^2} = \max\!\left(\frac{1}{\mu},\frac{1}{2-\mu}\right) &\le M_{H^{-1/2}} = \max\!\left(\frac{1}{\mu},\frac{\sqrt{3}}{2-\mu}\right) \le M_{H^{-1}} = \max\!\left(\frac{1}{\mu},\frac{3}{2-\mu}\right). \label{eq:sobolev-hierarchy}
+\end{align}
+Sharp spherical-cap indicators $\mathbf{1}_{\Theta<\alpha} \in L^2(S^2) \setminus H^{1/2}(S^2)$ yield UV-finite forms $\mathcal{Q}_\mu$ (tail $\sim \ell^{-4}$), but their $H^1(S^2)$ transverse gradient norm diverges linearly with truncation $L$ (ratio $2.012$ for $L=200$ vs.\ $L=100$ at $\alpha = 0.3$); authentic AQFT smeared field operators therefore require smooth $C^\infty_c(R)$ (or von Mises--Fisher) mollifiers, whose $H^1$ norms converge super-exponentially.
+\item \emph{Uniform scrambling cap on $\mathcal{H}(R_A,R_B)$ \ctag:} Define the maximum separation $d_{\max}(R_A, R_B) := \sup_{\Omega\in R_A,\, \Omega'\in R_B} d_{S^2}(\Omega, \Omega')$, and suppose $d_{\max}(R_A, R_B) < \Theta_*(\xi)$. Then $G_\mu(\Omega\cdot\Omega') \ge G_\mu(\cos d_{\max}) > 0$ uniformly on $\overline{R_A}\times\overline{R_B}$. Restricting strictly to the pencil-factorized GNS subspace $\mathcal{H}(R_A, R_B)$ under the ultra-local null hyperspace formalism, on $L^2(S^2)$ null-energy spectral fibers or $C^\infty_c$ mollified profiles---where elliptic regularity maps $(-\nabla_{S^2}^2-\mu)^{-1}$ from $L^2(S^2)$ into $H^2(S^2)\hookrightarrow C^0(S^2)$, ensuring continuous shifts even when $R_A$ and $R_B$ overlap---the operators $\Delta\hat{U}_A(\Omega) \ge 0$ on $R_A$ and $\Delta\hat{V}_B(\Omega') \ge 0$ on $R_B$ generate pointwise positive Borchers--Wiesbrock half-sided null supertranslations \cite{PT25,CF26}:
+\begin{align}
+  S_{\mathrm{grav}}^{1/2}\,\mathcal{A}_{0,A}(R_A)\,S_{\mathrm{grav}}^{-1/2}\Big|_{\mathcal{H}(R_A,R_B)} &\subseteq \mathcal{A}_{0,A}(R_A)\Big|_{\mathcal{H}(R_A,R_B)}, \nonumber\\
+  S_{\mathrm{grav}}^{-1/2}\,\mathcal{A}_{0,B}(R_B)\,S_{\mathrm{grav}}^{1/2}\Big|_{\mathcal{H}(R_A,R_B)} &\subseteq \mathcal{A}_{0,B}(R_B)\Big|_{\mathcal{H}(R_A,R_B)}, \label{eq:hsmi-subspace}
+\end{align}
+realizing \cite[Eqs.~(3.38)--(3.39)]{CK26} on $\mathcal{H}(R_A,R_B)$. Hence the KMS commutator \cite[Eq.~(3.36)]{CK26} vanishes identically for all $a_1,a_3\in\mathcal{A}_{0,A}(R_A)$ and $b_2,b_4\in\mathcal{A}_{0,B}(R_B)$, dressed antipodal-wedge operators lie in the commutant, and the Hartle--Hawking state is an exact trace on $\mathcal{A}_{\mathrm{cr}}(R_A,R_B)$. Outside $\mathcal{H}(R_A,R_B)$, unrestricted operator inclusion fails on states carrying null energy at $\Omega'\notin R_B$ with $d_{S^2}(\Omega,\Omega') > \Theta_*(\xi)$; extending \eqref{eq:hsmi-subspace} to interacting 4D CFTs with transverse vacuum entanglement across $\partial R_B$ is \mtag.
+\item \emph{Uniform anti-scrambling separation \ctag:} Let $d_{\min}(R_A, R_B)$ denote the geodesic distance $\inf_{\Omega\in R_A,\, \Omega'\in R_B} d_{S^2}(\Omega, \Omega')$, and suppose $d_{\min}(R_A, R_B) > \Theta_*(\xi)$. Then $G_\mu \le G_\mu(\cos d_{\min}) < 0$ uniformly on $\overline{R_A}\times\overline{R_B}$. Because $\Spec(-P_B(f_B)) = [0,\infty)$ is unbounded above, $\Delta\hat{U}_A(\Omega) \le 0$ shifts fields on $U > 0$ backward across the bifurcation surface $U = 0$ into $U < 0$, violating \eqref{eq:hsmi-subspace}, generating a non-zero KMS commutator, and breaking Hartle--Hawking traciality.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part 1 follows from Parseval's identity and Cauchy--Schwarz, since $(1+\ell(\ell+1))^{-s}/(\ell(\ell+1)-\mu)$ is strictly decreasing for $\ell\ge 1$ when $s\in\{0,-\frac{1}{2},-1\}$, attaining its $\ell\ge 1$ maximum at $\ell=1$ and competing with $\ell=0$ ($1/\mu$). In Part 2, on $\mathcal{H}(R_A,R_B)$ the ultra-local null hyperspace ensures $P_B(\Omega')\equiv 0$ for $\Omega'\notin\overline{R_B}$; on each $L^2(S^2)$ spectral fiber of the commuting positive family $\{-P_B(\Omega')\}$, elliptic regularity maps $L^2(S^2)\to H^2(S^2)\hookrightarrow C^0(S^2)$, yielding a continuous non-negative shift profile $\alpha_A(\Omega) = \frac{1}{2}\Delta\hat{U}_A(\Omega) \ge 0$ on $R_A$. Applying \cite[\S 8.2, Eq.~(8.67), p.~86]{CF26} and integrating over the joint spectral measure proves \eqref{eq:hsmi-subspace}, which immediately annihilates \cite[Eq.~(3.36)]{CK26}. Part 3 follows from boost covariance of null energy on $H_c^-$, producing arbitrarily large negative shifts across $U = 0$.
+\end{proof}
+
+\begin{theorem}[Diagonal Threshold and Mixed-Sign Obstruction \vtag{} / \ctag]\label{thm:mixed-sign}
+For any $\xi \in (0,1)$ with $\mu = \mu(\xi)$:
+\begin{enumerate}
+\item For any non-zero real profile $F \in H^{-1/2}(S^2)$ with $c_{\ell m} = \langle Y_{\ell m}, F\rangle_{L^2(S^2)}$,
+\begin{align}
+  \mathcal{Q}_\mu(F,F) &= -\frac{|c_{00}|^2}{\mu(\xi)} + \sum_{\ell=1}^\infty \sum_{m=-\ell}^{\ell} \frac{|c_{\ell m}|^2}{\ell(\ell+1)-\mu(\xi)} \gtrless 0 \nonumber\\
+  &\Longleftrightarrow\;
+  \sum_{\ell=1}^\infty\sum_{m=-\ell}^{\ell}\frac{|c_{\ell m}|^2}{\ell(\ell+1)-\mu(\xi)} \gtrless \frac{|c_{00}|^2}{\mu(\xi)}. \label{eq:diag-threshold}
+\end{align}
+For $L^1$-normalized von Mises--Fisher caps $F_\kappa(\Omega) \propto e^{\kappa\Omega\cdot\Omega_0}$, $\mathcal{Q}_\mu(F_\kappa, F_\kappa) > 0$ iff $\kappa > \kappa_{\mathrm{crit}}(\xi)$, with $\kappa_{\mathrm{crit}}(0.2) = 1.2038$, $\kappa_{\mathrm{crit}}(0.5) = 3.6244$, and $\kappa_{\mathrm{crit}}(0.75) = 32.4710$ (\texttt{verify.py}, \texttt{M2}).
+\item Whenever $R_A, R_B \subset S^2$ straddle the critical curve ($d_{\min}(R_A,R_B) < \Theta_*(\xi) < d_{\max}(R_A,R_B)$), there exist open subregions $U_\pm\subset R_A$, $V_\pm\subset R_B$ on which $\Delta\hat{U}_A|_{U_+\times V_+} > 0$ and $\Delta\hat{U}_A|_{U_-\times V_-} < 0$, so uniform positive HSMI \eqref{eq:hsmi-subspace} fails even if $\mathcal{Q}_\mu(F_A,F_B) > 0$. In particular, the full-sphere algebra $\mathcal{A}_{0,A}(S^2)$ never satisfies uniform HSMI for any $\xi \in (0,1)$. Whether the global 4D commutant $\mathcal{A}(S^2,S^2)'$ collapses all the way to $\C\mathbf{1}$ \cite[\S 4.1]{CK26} or retains horizon shear-memory superselection sectors \cite{KPS25} remains \mtag.
+\end{enumerate}
+\end{theorem}
+
+\section{\texorpdfstring{$s$}{s}-Wave Matter Truncation, \texorpdfstring{$SO(3)$}{SO(3)}-Covariant Multipole Splitting, and Two-Horizon Competition}\label{sec:pillar3}
+
+\begin{theorem}[$s$-Wave Anti-Scrambling, Untruncated 4D Haar Obstruction, Multipole Split, and Split-Wedge Amplification \vtag{} / \ctag]\label{thm:so3}
+Consider the static-patch isometry group $\R_t \times SO(3)$ acting via rotations $U_R$ ($R \in SO(3)$). Because the full 4D eikonal phase $\delta = \sum_{\ell,m} x_\ell^{(c)}(\xi) P_{V,\ell m}^\dagger P_{U,\ell m}$ already commutes with $U_R$:
+\begin{enumerate}
+\item[(1a)] \emph{Exact $s$-wave KK matter truncation and mean-field shift \vtag:} The $S^2$ spherical average of $G_\mu$ is strictly negative across the entire sub-Nariai moduli space:
+\begin{equation}\label{eq:so3-avg}
+  \overline{G}_\mu := \frac{1}{4\pi}\int_{S^2}\dd\Omega'\,G_\mu(\Omega\cdot\Omega') = -\frac{1}{4\pi\mu(\xi)} < 0 \qquad \forall\,\xi \in (0,1).
+\end{equation}
+Inside the $s$-wave KK-truncated matter sector (where $P_{U,\ell m} \equiv P_{V,\ell m} \equiv 0$ for all $\ell \ge 1$)---and for expectation-value averaged shifts $\langle\psi|\Delta\hat{U}_A(\Omega)|\psi\rangle$ in $SO(3)$-invariant states---the eikonal phase reduces identically for all $\xi\in(0,1)$ to
+\begin{equation}\label{eq:swave-exact}
+  \delta\big|_{s\text{-wave}} = -\frac{\kappa_{\mathrm{sh}}^{(c)}}{4\pi\mu(\xi)}\,P_U P_V = -\frac{4\pi e^{2\pi T/\beta_c}}{\Delta S_c\Lambda}\,P_U P_V =: x_0^{\mathrm{eff}}(\xi)\,P_U P_V, \qquad x_0^{\mathrm{eff}}(\xi) < 0,
+\end{equation}
+placing the $s$-wave crossed product strictly in the non-tracial anti-scrambling phase for every $\xi\in(0,1)$, not only near Nariai.
+\item[(1b)] \emph{Untruncated 4D Haar-averaged algebra $\mathcal{A}_0^{SO(3)}$ \ctag{} / \mtag:} Inside untruncated 4D QFT, Haar averaging observables onto $\mathcal{A}_0^{SO(3)}$ sets $\langle\psi|P_{U,\ell m}|\psi\rangle = 0$ for $\ell\ge 1$ on $SO(3)$-invariant states, but does not annihilate $\ell\ge 1$ ANEC variance fluctuations ($P_{U,\ell m}|\psi\rangle \neq 0$, as $T_{UU} \sim (\partial_U\phi)^2$ is quadratic and local on $S^2$). Thus $\mathcal{A}_0^{SO(3)}$ still violates uniform positive HSMI by Theorem~\ref{thm:mixed-sign}(2), while extrapolating 1D single-channel trace-defect formulas directly to untruncated 4D $\mathcal{A}_{\mathrm{cr}}^{SO(3)}$ away from $\xi\to 1^-$ is \mtag.
+\item[(2)] \emph{$SO(3)$-covariant multipole-resolved splitting \ctag:} Equipping the observer with an orientation reference frame \cite[Eqs.~(5.15)--(5.17), printed p.~27]{CX25}, \cite{KKS26} resolves the $SO(3)$-equivariant phase \eqref{eq:multipole-spec} into an anti-scrambling monopole ($x_0^{(c)} < 0$) and a scrambling tower ($x_\ell^{(c)} > 0$, $\ell\ge 1$). In any fixed-frame or Abelian-Cartan ($U(1)\subset SO(3)$) decoupling limit, $\ell=0$ is non-tracial while each $\ell\ge 1$ channel obeys positive-shift HSMI and traciality (with dipole dominance $x_1^{(c)}/|x_0^{(c)}| \sim \frac{2}{3\xi}$ as $\xi\to 0^+$ and monopole dominance $|x_0^{(c)}|/x_\ell^{(c)} \sim \frac{\ell(\ell+1)}{1-\xi}$ as $\xi\to 1^-$). Fully dynamical finite-spin non-Abelian $SO(3)$ QRF recoupling \cite[\S 6 item 1, printed p.~28]{CX25} remains \mtag.
+\item[(3)] \emph{Split-wedge two-horizon competition and double-scaled black-hole amplification \vtag{} / \mtag:} Removing the observer cutoff $r_{\mathrm{Obs}}$ in the split-wedge Hilbert space $\mathcal{H}_{\mathrm{BH}}\otimes\mathcal{H}_{\mathrm{CH}}$ \cite[\S 3.2, Eqs.~(3.17), (3.20)]{CP24} with shockwaves launched at common coordinate time $\pm T/2$, Theorem~\ref{thm:two-horizon} gives
+\begin{equation}\label{eq:two-horizon-amp}
+  \frac{\kappa_{\mathrm{sh}}^{(b)}(T)}{\kappa_{\mathrm{sh}}^{(c)}(T)} = \exp\!\bigl((\kappa_b(\xi) - \kappa_c(\xi))T\bigr) = \exp\!\left(\frac{(1-\xi)^2(1+\xi)}{2r_c\xi(1+\xi+\xi^2)}\,T\right) > 1, \qquad G_{\mu_b}(\cos\Theta) > 0.
+\end{equation}
+In the cosmological double-scaled limit ($G_N\to 0$, $T\to\infty$ at fixed $\kappa_{\mathrm{sh}}^{(c)}$), $\kappa_{\mathrm{sh}}^{(b)} \to \infty$ exponentially, driving $H_b^\pm$ into its strong-scattering regime parametrically before cosmological scrambling while keeping all $\ell\ge 0$ channels strictly positive/tracial. Because $T_b > T_c$, no global Hartle--Hawking KMS equilibrium exists \cite[fn.~19, p.~10]{CK26}, so dynamical evaporation backreaction \cite{STW26} is \mtag.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Finite-\texorpdfstring{$x$}{x} Crossed-Product Non-Traciality and Clock-Bandwidth Bounds}\label{sec:pillar4}
+
+In modular-time units ($\beta_c = 2\pi$), the energy-basis crossed-product OTOCs \cite[Eqs.~(3.119)--(3.121)]{CK26} are
+\begin{align}
+  G_1^{\mathrm{cr}}(E_1,E_2,E_3,E_4) &= C_{E_1,E_2,E_3,E_4}\,e^{-\pi(E_2+E_4)}\,F_x(E_1-E_2+E_3-E_4), \label{eq:G1cr}\\
+  G_2^{\mathrm{cr}}(E_2,E_3,E_4,E_1) &= C_{E_1,E_2,E_3,E_4}\,e^{-\pi(E_1+E_3)}\,e^{\pi\sgn(x)(E_1-E_2+E_3-E_4)}\,F_x(E_1-E_2+E_3-E_4), \label{eq:G2cr}\\
+  C_{E_1,E_2,E_3,E_4} &:= \frac{\Gamma(h_B-i(E_1-E_2))\,\Gamma(h_A+i(E_2-E_3))}{2\pi\,\Gamma(2h_A)\Gamma(2h_B)} \nonumber\\
+  &\quad\times \Gamma(h_B-i(E_3-E_4))\,\Gamma(h_A+i(E_4-E_1)), \label{eq:C-kernel}
+\end{align}
+with $F_x(k) := \Gamma(\epsilon + ik)e^{-\frac{\pi k}{2}\sgn(x)}|x|^{-ik}$ \cite[Eq.~(2.71)]{CK26}.
+
+\begin{remark}[Collegial Sign Comparison with {\cite[Eqs.~(3.119)--(3.120) vs.~(3.122)/(3.125)]{CK26}} \vtag]\label{rem:ck-sign}
+Under our direct subtraction of \cite[Eqs.~(3.119)--(3.120)]{CK26} for $x < 0$, noting that $-\pi(E_1+E_3) - \pi(E_1-E_2+E_3-E_4) = -\pi(E_2+E_4) - 2\pi(E_1-E_2+E_3-E_4)$, we obtain
+\begin{align}
+  \Delta_{\mathrm{Tr}}(E_1,E_2,E_3,E_4) &:= G_1^{\mathrm{cr}} - G_2^{\mathrm{cr}} \nonumber\\
+  &= \theta(-x)\,C_{E_1,E_2,E_3,E_4}\,e^{-\pi(E_2+E_4)} \nonumber\\
+  &\quad\times \bigl(1 - e^{-2\pi(E_1-E_2+E_3-E_4)}\bigr)\,F_x(E_1-E_2+E_3-E_4) \label{eq:delta-tr-kernel}
+\end{align}
+(which also matches substituting $\rho_\Psi(E_4) = e^{-2\pi E_4}$ into \cite[Eq.~(3.123)]{CK26}, since $e^{-2\pi E_4}e^{-\pi(E_2-E_4)} = e^{-\pi(E_2+E_4)}$), compared with $e^{-\pi(E_2-E_4)}$ printed in \cite[Eqs.~(3.122), (3.125)]{CK26}. We flag this sign comparison for the authors' confirmation. Cui and Kolchmeyer's all-orders vanishing theorem \cite[Eq.~(3.127)]{CK26} ($\Delta_{\mathrm{Tr}}(g) = \mathcal{O}(|x|^{N+1})$) holds under both expressions, while \eqref{eq:delta-tr-kernel} is required for exact Hermitian symmetry $\overline{G_1^{\mathrm{cr}}} = G_2^{\mathrm{cr}}$, thermal $\bar{E}$-factorization, and exact finite-$x$ / clock-bandwidth bounds.
+\end{remark}
+
+\subsection{Anti-Hermiticity and Hadamard \texorpdfstring{$\bar{E}$}{E-bar}-Factorization}
+
+\begin{theorem}[Universal Anti-Hermiticity and Exact 1D Gaussian Representation \vtag]\label{thm:antiherm}
+For clock filters $g = (g_1,g_2,g_3,g_4)$ with absolutely convergent integrals $G_{1,2}^{\mathrm{cr}}(g) := \int_{\R^4}\dbar E_1\cdots\dbar E_4 \prod_{i=1}^4 g_i(E_i)\,G_{1,2}^{\mathrm{cr}}$, set $\Delta_{\mathrm{Tr}}(g) := G_1^{\mathrm{cr}}(g) - G_2^{\mathrm{cr}}(g)$ and $\mathcal{R}_{\mathrm{Tr}}(x;g) := \Delta_{\mathrm{Tr}}(g)/G_1^{\mathrm{cr}}(g)|_{x=0}$.
+\begin{enumerate}
+\item Whenever $g_1 = g_4$ and $g_2 = g_3$ are real-valued, energy reversal $(E_1,E_2,E_3,E_4)\mapsto(E_4,E_3,E_2,E_1)$ gives $\overline{G_1^{\mathrm{cr}}(g)} = G_2^{\mathrm{cr}}(g)$, so $\operatorname{Re}\Delta_{\mathrm{Tr}}(g) = 0$ and $\mathcal{R}_{\mathrm{Tr}}(x;g) \in i\R$ for all $x < 0$ and $h_A, h_B > 0$.
+\item For equal-width Gaussian filters $g_i(E_i) = e^{-(E_i - E_0)^2/(2a)}$ ($a = \sigma_E^2 > 0$, $E_0 \in \R$), the Hadamard map $\bar{E} = E_1+E_2+E_3+E_4$, $k = E_1-E_2+E_3-E_4$, $k_1 = E_1+E_2-E_3-E_4$, $k_2 = E_1-E_2-E_3+E_4$ (Jacobian $16$) factorizes $\bar{E}$ identically as $\int\dbar\bar{E}\,e^{-(\bar{E}-4E_0)^2/(8a)-\frac{\pi}{2}\bar{E}} = e^{-2\pi E_0}\sqrt{\frac{2a}{\pi}}e^{\pi^2 a/2}$, yielding the $E_0$-independent exact representation
+\begin{equation}\label{eq:R-gauss-1d}
+  \mathcal{R}_{\mathrm{Tr}}(x; a) = \frac{1}{I_A(0;a)I_B(0;a)}\int_{-\infty}^\infty \dbar k\,\left(\frac{-2\pi i}{\Gamma(1-ik)}\right)e^{-\frac{k^2}{8a}}\,|x|^{-ik}\,I_A(k;a)I_B(k;a),
+\end{equation}
+where $I_\alpha(k;a) := \int_{-\infty}^\infty \dbar u\,e^{-\frac{u^2}{8a}}\Gamma(h_\alpha - \frac{i}{2}(k-u))\Gamma(h_\alpha - \frac{i}{2}(k+u))$ ($\alpha \in \{A,B\}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part 1 follows directly from applying $\rho:(E_1,E_2,E_3,E_4)\mapsto(E_4,E_3,E_2,E_1)$ to \eqref{eq:G1cr}--\eqref{eq:C-kernel}, which maps $C \mapsto \overline{C}$, $k \mapsto -k$, and $e^{-\pi(E_2+E_4)} \mapsto e^{-\pi(E_1+E_3)}$. In Part 2, $\sum(E_i-E_0)^2 = \frac{1}{4}[(\bar{E}-4E_0)^2 + k^2 + k_1^2 + k_2^2]$ and $E_2+E_4 = \frac{1}{2}(\bar{E}-k)$; Euler's reflection identity gives $2\sinh(\pi k)\Gamma(\epsilon+ik) \to -2\pi i/\Gamma(1-ik)$ as $\epsilon\to 0^+$, while $F_x(k) \to 2\pi\delta(k)$ at $x=0$ cancels all $\bar{E}$ and $E_0$ factors in the ratio \eqref{eq:R-gauss-1d} (verified to $2.27\times 10^{-42}$ against direct 4D energy-basis Hankel quadrature in \texttt{verify.py}, \texttt{M3}).
+\end{proof}
+
+\subsection{Sharp-Time Instanton Limit, \texorpdfstring{$1/a$}{1/a} Crossover, Lambert-\texorpdfstring{$W$}{W} Master Action, and Bandwidth Resonance}
+
+\begin{theorem}[Sharp-Time Instanton Limit, $1/a$ Undershoot, Lambert-$W$ Action, and Bandwidth Peak \vtag]\label{thm:lambertw}
+Let $\mathcal{R}_{\mathrm{Tr}}(x;a)$ be given by \eqref{eq:R-gauss-1d} for $x < 0$, $a = \sigma_E^2 > 0$, $h_A, h_B > 0$, and $z := 4/|x| > 0$.
+\begin{enumerate}
+\item \emph{Sharp-time instanton limit and $1/a$ undershoot threshold:} As $a \to \infty$ at fixed $x < 0$,
+\begin{align}
+  \lim_{a\to\infty}\mathcal{R}_{\mathrm{Tr}}(x; a) &= \frac{-2\pi i}{\Gamma(2h_A)\Gamma(2h_B)}\int_{-i\infty}^{i\infty}\frac{\dd s}{2\pi i}\frac{\Gamma(2h_A+s)\Gamma(2h_B+s)}{\Gamma(1+s)}\left(\frac{|x|}{4}\right)^s \nonumber\\
+  &= \frac{-2\pi i}{\Gamma(2h_A)\Gamma(2h_B)}\,z^{2h_A}e^{-z}\,U(1-2h_B, 1+2h_A-2h_B; z) \nonumber\\
+  &= \frac{-2\pi i}{\Gamma(2h_A)\Gamma(2h_B)}\,z^{h_A+h_B-\frac{1}{2}}e^{-z/2}\,W_{h_A+h_B-\frac{1}{2},\,h_A-h_B}(z), \label{eq:sharp-time-limit}
+\end{align}
+reducing for $2h_A = m_A, 2h_B = m_B \in \Z_{\ge 1}$ to $\frac{-2\pi i(-1)^{m_B-1}}{(m_A-1)!}z^{m_A}e^{-z}L_{m_B-1}^{(m_A-m_B)}(z)$ (and to $-2\pi i\frac{4}{|x|}e^{-4/|x|}$ at $h_A = h_B = \frac{1}{2}$). At $h_A = h_B = \frac{1}{2}$, the exact $1/a$ large-bandwidth expansion is
+\begin{equation}\label{eq:one-over-a}
+  \frac{\mathcal{R}_{\mathrm{Tr}}(x;a)}{\mathcal{R}_{\mathrm{Tr}}(x;\infty)} = 1 + \frac{z^2 - 5z + 3}{8a} + \mathcal{O}(a^{-2}), \qquad z = \frac{4}{|x|},
+\end{equation}
+so the sharp-time instanton limit is approached from above (an asymptotic floor) if and only if
+\begin{equation}\label{eq:x-crit}
+  |x| < |x|_c := \frac{8}{5 + \sqrt{13}} = \frac{2(5-\sqrt{13})}{3} \approx 0.929632,
+\end{equation}
+and from below for $|x| > |x|_c$ (quantitatively explaining the $|x| = 1.0, a = 16$ undershoot $0.457405 < 0.460322$ in Table~\ref{tab:clock-compare}).
+\item \emph{Narrow-band $a\to 0^+$ asymptotic for all $x < 0$:} With $c_{h_A,h_B} := -\psi(h_A) - \psi(h_B) - \gamma_E$ ($c_{1/2,1/2} = \gamma_E + 4\ln 2 \approx 3.349804$), for every $x < 0$ (including $|x| > 1$) in the narrow-band regime $a \ll \min(1, |-\ln|x|+c_{h_A,h_B}|^{-1})$,
+\begin{equation}\label{eq:narrow-band}
+  \mathcal{R}_{\mathrm{Tr}}(x; a) = -i\sqrt{8\pi a}\,\exp\!\Bigl(-2a\bigl(-\ln|x| + c_{h_A,h_B}\bigr)^2\Bigr)\bigl(1 + \mathcal{O}(a)\bigr).
+\end{equation}
+\item \emph{Exact Lambert-$W$ contour-shift bound:} Setting $\eta_*(x;a) := 4a\,W_0(\frac{1}{a|x|}) > 0$ and the master action
+\begin{equation}\label{eq:S-eff}
+  S_{\mathrm{eff}}(x; a) := \frac{\eta_*^2}{8a} + \eta_* = 2a\,W_0\!\left(\frac{1}{a|x|}\right)^2 + 4a\,W_0\!\left(\frac{1}{a|x|}\right) > 0,
+\end{equation}
+shifting the $k$-contour in \eqref{eq:R-gauss-1d} to $\operatorname{Im} k = \eta_*$ inside the pole-free upper half-plane yields
+\begin{equation}\label{eq:lambertw-bound}
+  |\mathcal{R}_{\mathrm{Tr}}(x;a)| \le K_{h_A,h_B}(a)\,\bigl(1 + \eta_*(x;a)\bigr)^{2h_A+2h_B-\frac{1}{2}}\exp\!\bigl(-S_{\mathrm{eff}}(x;a)\bigr) \qquad \forall\,a>0,\;x<0.
+\end{equation}
+As $a\to\infty$ at fixed $x<0$, $S_{\mathrm{eff}} \to 4/|x|$; as $x\to 0^-$ at fixed $a>0$,
+\begin{equation}\label{eq:S-eff-asymp}
+  S_{\mathrm{eff}}(x;a) = 2a(\ln|x|)^2 - 4a|\ln|x||\,\ln\!\left(\frac{a|\ln|x||}{e}\right) + \mathcal{O}\!\Bigl(a\bigl(\ln(a|\ln|x||)\bigr)^2\Bigr),
+\end{equation}
+which implies $|\mathcal{R}_{\mathrm{Tr}}(x;a)| \le C_{h_A,h_B}(a,\varepsilon)\,e^{-(2a-\varepsilon)(\ln|x|)^2}$ for every $\varepsilon \in (0, 2a)$ and $x \in (-1,0)$ (strictly strengthening \cite[Eq.~(3.127)]{CK26}), while proving that the naive bound $C(a)e^{-2a(\ln|x|)^2}$ is violated super-polynomially as $x\to 0^-$ (Table~\ref{tab:lambertw}).
+\item \emph{Resonant clock-bandwidth maximum:} For fixed $|x| \ll 1$, $|\mathcal{R}_{\mathrm{Tr}}(x;a)|$ attains a unique global maximum at
+\begin{align}
+  \sigma_E^{\max}(|x|) &= \frac{1}{2(-\ln|x| + c_{h_A,h_B})}\Bigl(1 + \mathcal{O}\bigl(|\ln|x||^{-2}\bigr)\Bigr), \nonumber\\
+  \max_{a>0}|\mathcal{R}_{\mathrm{Tr}}(x;a)| &= \frac{\sqrt{2\pi/e}}{-\ln|x| + c_{h_A,h_B}}\Bigl(1 + \mathcal{O}\bigl(|\ln|x||^{-2}\bigr)\Bigr). \label{eq:res-peak}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In Part 1, dominated convergence at $a\to\infty$ reduces $I_\alpha(k;\infty)$ via Mellin--Parseval ($\int_{-i\infty}^{i\infty}\frac{\dd w}{2\pi i}\Gamma(A+w)\Gamma(A-w) = 2^{-2A}\Gamma(2A)$) to $2^{1-2h_\alpha+ik}\Gamma(2h_\alpha-ik)$; Mellin convolution with $u=(1+t)^{-1}$ evaluates \eqref{eq:sharp-time-limit}. At $h_A=h_B=\frac{1}{2}$, the Mellin--Parseval variance $\langle u^2\rangle_k = 2A = 1 - ik$ gives $(I(k;a)/I(0;a))^2 e^{-k^2/(8a)} / [I(k;\infty)/I(0;\infty)]^2 = 1 + \frac{s^2-2s}{8a} + \mathcal{O}(a^{-2})$ ($s=-ik$); acting with $(-z\partial_z)^2 - 2(-z\partial_z)$ on $ze^{-z}$ yields \eqref{eq:one-over-a}--\eqref{eq:x-crit}. Part 2 expands $\ln[I_A(k;a)I_B(k;a)/(I_A(0;a)I_B(0;a)\Gamma(1-ik))] = i c_{h_A,h_B} k + \mathcal{O}(k^2)$ and integrates the Gaussian against $|x|^{-ik} = e^{ik(-\ln|x|)}$ (valid for all $x<0$). In Part 3, all factors of \eqref{eq:R-gauss-1d} are analytic on $\overline{\mathbb{H}_+}$; shifting to $k = \kappa + i\eta$ and using $|\Gamma(x+iy)|\le \Gamma(x)$, $|\Gamma(1+\eta-i\kappa)|^{-1} \le C_0 e^{\frac{\pi}{2}|\kappa|}/\Gamma(1+\eta)$, and Stirling bounds yields $\exp(\frac{\eta^2}{8a} - \eta|\ln|x|| + \eta\ln(\frac{\eta}{4e}))$, whose unique global minimum at $\eta_* = 4a W_0(\frac{1}{a|x|})$ proves \eqref{eq:S-eff}--\eqref{eq:S-eff-asymp}. Differentiating \eqref{eq:narrow-band} in $a$ proves \eqref{eq:res-peak}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Fixed-bandwidth ($a = 1.0$, $h_A = h_B = \frac{1}{2}$) 50-digit comparison of the exact Lambert-$W$ saddle action $S_{\mathrm{eff}}(x;1.0)$ against naive $2(\ln|x|)^2$ (\texttt{verify.py}, \texttt{M3}). While $|\mathcal{R}_{\mathrm{Tr}}|/e^{-2(\ln|x|)^2}$ diverges to $4.60\times 10^{16}$ at $|x|=10^{-4}$, $|\mathcal{R}_{\mathrm{Tr}}|/e^{-S_{\mathrm{eff}}}$ and the Theorem~\ref{thm:lambertw}(3) bound ratio remain strictly controlled.}
+\label{tab:lambertw}
+\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$|x|$ & $|\mathcal{R}_{\mathrm{Tr}}(x; 1.0)|$ & $S_{\mathrm{eff}}(x; 1.0)$ & $2(\ln|x|)^2$ & $|\mathcal{R}_{\mathrm{Tr}}|/e^{-2(\ln|x|)^2}$ & $|\mathcal{R}_{\mathrm{Tr}}|/e^{-S_{\mathrm{eff}}}$ & $|\mathcal{R}_{\mathrm{Tr}}|/[(1+\eta_*)^{3/2}e^{-S_{\mathrm{eff}}}]$ \\
+\midrule
+$0.05$   & $1.0110825\times 10^{-7}$  & $18.5441$  & $17.9488$  & $6.308$               & $11.439$ & $0.3717$ \\
+$0.01$   & $1.6090974\times 10^{-15}$ & $36.4675$  & $42.4152$  & $4.239\times 10^{3}$  & $11.072$ & $0.1996$ \\
+$10^{-3}$ & $8.9398355\times 10^{-33}$ & $76.1151$  & $95.4342$  & $2.500\times 10^{9}$  & $10.179$ & $0.0987$ \\
+$10^{-4}$ & $9.5426156\times 10^{-58}$ & $133.5266$ & $169.6607$ & $4.596\times 10^{16}$ & $9.322$  & $0.0569$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Band-Limited, CLPW Positive-Energy, and Three-Formulation Han--Hu Heavy-Clock Bounds}
+
+\begin{theorem}[Band-Limited, CLPW $\theta(E)$, and Han--Hu Heavy-Clock Bounds \vtag]\label{thm:clock-bounds}
+For non-Gaussian clock energy projections in Theorem~\ref{thm:antiherm} with $x < 0$ and $h_A, h_B > 0$:
+\begin{enumerate}
+\item \emph{Compactly supported band-limited clocks:} For identical non-negative filters $g_i = g \ge 0$ supported on $[E_0-W, E_0+W]$,
+\begin{equation}\label{eq:band-limited}
+  |\mathcal{R}_{\mathrm{Tr}}(x; g)| \le \mathcal{B}_{h_A,h_B}(W)\,\frac{\|g\|_{L^1}^4}{\int_{\R^3} g(E_0+e_1)g(E_0+e_2)g(E_0+e_3)g(E_0+e_1-e_2+e_3)\,\dd e_1\dd e_2\dd e_3}
+\end{equation}
+uniformly for all $x < 0$, with $\mathcal{B}_{h_A,h_B}(W) := e^{4\pi W}\sqrt{\frac{\sinh(4\pi W)}{4\pi W}}\frac{\Gamma(h_A)^2\Gamma(h_B)^2}{|\Gamma(h_A+2iW)|^2|\Gamma(h_B+2iW)|^2}$. For the uniform box $g = \mathbf{1}_{[E_0-W,E_0+W]}$ (slice volume $\frac{16}{3}W^3$), $\mathcal{R}_{\mathrm{Tr}}^{\mathrm{box}}(x;W) = -3iW\operatorname{sinc}^4(W\ln|x|)(1+\mathcal{O}(W))$ as $W\to 0^+$ and $|\mathcal{R}_{\mathrm{Tr}}^{\mathrm{box}}| \le 3W\mathcal{B}_{h_A,h_B}(W)$. If $g \in C^m_c$, $|\mathcal{R}_{\mathrm{Tr}}(x;g)| = \mathcal{O}(|\ln|x||^{-m})$ as $x\to 0^-$.
+\item \emph{Pure CLPW positive-energy clock $\rho_{\mathrm{obs}}(E) = \theta(E)$ \cite[Eqs.~(2.9)--(2.10), printed p.~15]{CLPW22}, \cite[Eq.~(3.111)]{CK26}:} Integrating over $[0,\infty)^4$ converges absolutely for all $x < 0$ via $\bar{E}_{\min}(k,k_1,k_2) = \max(|k_1|,|k_2|) + |k - \sgn(k_1k_2)\min(|k_1|,|k_2|)|$. The sharp $E=0$ step induces a non-analytic $|k|^3$ singularity with exact coefficient $+\frac{\pi}{3}\Gamma(h_A)^2\Gamma(h_B)^2$ in $W_1(k)/\Gamma(1-ik)$, producing a logarithmic inverse-quartic tail (with digamma preasymptotic shift $c_{h_A,h_B}$):
+\begin{align}
+  \mathcal{R}_{\mathrm{Tr}}^{\mathrm{CLPW}}(x) &\underset{x\to 0^-}{=} -i\,\frac{8\pi\,\Gamma(h_A)^2\Gamma(h_B)^2}{D_{\mathrm{HH}}(1)\,(-\ln|x| + c_{h_A,h_B})^4}\Bigl(1 + \mathcal{O}\bigl(|\ln|x||^{-1}\bigr)\Bigr), \nonumber\\
+  D_{\mathrm{HH}}(1)\Big|_{h_A=h_B=\frac{1}{2}} &= 16(\ln 2)^2 \approx 7.687248. \label{eq:clpw-tail}
+\end{align}
+\item \emph{Three-way Han--Hu heavy-clock classification \cite[Eqs.~(29)--(30), (33)--(35)]{HH26}:} With $\hat\pi = 2\pi E$ ($\beta_{\mathrm{dS}}=1 \leftrightarrow \beta_c=2\pi$), the heavy-clock weight is $f_\alpha(E) = 2\pi\alpha e^{2\pi(1-\alpha)E}\theta(E)$ ($\alpha \in (0,1]$, decay parameter $\lambda = \gamma_{\mathrm{eff}} = \frac{\pi\alpha}{2}$). At $x < 0$:
+\begin{itemize}
+\item \emph{(i) Symmetric 4-slot weighting ($g_i = f_\alpha^{1/4}$):} Converges absolutely for all $\alpha \in (0,1]$ and $x < 0$, satisfies $\operatorname{Re}\mathcal{R}_{\mathrm{Tr}}^{\mathrm{HH,sym}} = 0$, and equals $\frac{2}{D_{\mathrm{HH}}(\alpha)}\int\dbar k\,(-2\pi i/\Gamma(1-ik))|x|^{-ik}W_\alpha(k)$ with
+\begin{align}
+  W_\alpha(k) &:= \int_0^\infty \dd u\,\bigl(e^{-\lambda|k-u|}+e^{-\lambda|k+u|}\bigr) \nonumber\\
+  &\quad\times \int_u^\infty \dd M\,e^{-\lambda M}\bigl[g_A(k,M)g_B(k,u)+g_B(k,M)g_A(k,u)\bigr], \label{eq:W-alpha}
+\end{align}
+$D_{\mathrm{HH}}(\alpha) := 2W_\alpha(0)$ ($\lim_{\alpha\to 0^+} D_{\mathrm{HH}}(\alpha) = 4\pi^2$ at $h_A=h_B=\frac{1}{2}$). Its two limits \textbf{do not commute}: at fixed $\alpha>0$, $\mathcal{R}_{\mathrm{Tr}}^{\mathrm{HH,sym}}(x;\alpha) \sim -i\frac{8\pi\alpha\Gamma(h_A)^2\Gamma(h_B)^2}{D_{\mathrm{HH}}(\alpha)(-\ln|x|+c_{h_A,h_B})^4}$ as $x\to 0^-$, whereas at fixed $x<0$, $\lim_{\alpha\to 0^+}\mathcal{R}_{\mathrm{Tr}}^{\mathrm{HH,sym}}(x;\alpha) = \lim_{a\to\infty}\mathcal{R}_{\mathrm{Tr}}^{\mathrm{Gauss}}(x;a)$ equals the universal sharp-time instanton limit \eqref{eq:sharp-time-limit}.
+\item \emph{(ii) Single-slot trace-cyclicity swap ($f_\alpha$ in one fixed slot $j\in\{1,2,3,4\}$):} Exhaustive 15-ray cone analysis of $\R_{\ge 0}^4$ proves convergence for all $\alpha > 0$ at $x \ge 0$ (consistent with \cite[Thm.~V.1, p.~14]{HH26}), whereas at $x < 0$, $G_1^{\mathrm{cr}}$ converges for slots $j\in\{2,4\}$ and diverges for $\alpha \le \alpha_c := \frac{1}{2}$ in slots $j\in\{1,3\}$, while $G_2^{\mathrm{cr}}$ converges for slots $j\in\{1,3\}$ and diverges for $\alpha \le \alpha_c = \frac{1}{2}$ in slots $j\in\{2,4\}$ (with tail $\sim \mathrm{poly}(E_4)\,e^{+\pi(1-2\alpha)E_4}$ for slot 4).
+\item \emph{(iii) Outer-slot heavy-clock expectations \cite[Eq.~(30)]{HH26}:} Both $\omega_\alpha(A_1 B_2 A_3 B_4)$ (slot 4 of $G_1^{\mathrm{cr}}$) and $\omega_\alpha(B_2 A_3 B_4 A_1)$ (slot 1 of $G_2^{\mathrm{cr}}$) converge absolutely for all $\alpha > 0$ even at $x < 0$ (Table~\ref{tab:hanhu-3way}).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part 1 bounds all smooth factors on $[-W,W]^4$, uses the exact Irwin--Hall 3D slice volume $\frac{16}{3}W^3$, and integrates by parts in $k$. In Parts 2 and 3(i), Stirling bounds give $\sum_{\mathrm{cyc}}|E_i-E_{i+1}| - |k| \ge |k| \ge 0$, guaranteeing absolute convergence on $[0,\infty)^4$ for all $\alpha \in (0,1]$; integrating out $\bar{E} \ge \bar{E}_{\min}$ and folding $(k_1,k_2)$ into $0 \le u \le M < \infty$ produces \eqref{eq:W-alpha}. Differentiating $W_\alpha(k)$ twice across $k=0$ isolates the Green's-function corner $+4\lambda\Gamma(h_A)^2\Gamma(h_B)^2|k|$ in $W''_\alpha(k)$, yielding the $|k|^3$ coefficient $\frac{\pi\alpha}{3}\Gamma(h_A)^2\Gamma(h_B)^2$ and Fourier tail \eqref{eq:clpw-tail}; at $h_A=h_B=\frac{1}{2}$, $\alpha=1$, $W_1(0) = 2(\int_0^\infty \dd u\,\frac{\pi e^{-\pi u/2}}{\cosh(\pi u/2)})^2 = 8(\ln 2)^2$, giving $D_{\mathrm{HH}}(1) = 16(\ln 2)^2$. Taking $\alpha\to 0^+$ at fixed $x<0$ sets $e^{-\lambda\bar{E}_{\min}}\to 1$ by dominated convergence, recovering \eqref{eq:sharp-time-limit}. Parts 3(ii)--(iii) follow from evaluating the piecewise-linear exponential growth rate over all 15 extreme rays $u \in \{0,1\}^4\setminus\{0\}$ of $\R_{\ge 0}^4$ (\texttt{verify.py}, \texttt{M4}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Unified three-way classification of Han--Hu heavy-clock insertions $f_\alpha(E) = 2\pi\alpha e^{2\pi(1-\alpha)E}\theta(E)$ \cite[Eqs.~(29)--(30), (33)--(35)]{HH26} at $x < 0$ (verified across all 15 extreme rays of $\R_{\ge 0}^4$ in \texttt{verify.py}, \texttt{M4}).}
+\label{tab:hanhu-3way}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Formulation & $G_1^{\mathrm{cr}}$ at $x < 0$ & $G_2^{\mathrm{cr}}$ at $x < 0$ & Key Structural Behavior \\
+\midrule
+(i) Symmetric 4-slot ($g_i = f_\alpha^{1/4}$) & Convergent $\forall\,\alpha\in(0,1]$ & Convergent $\forall\,\alpha\in(0,1]$ & $\operatorname{Re}\mathcal{R}_{\mathrm{Tr}}=0$; $D_{\mathrm{HH}}(1)=16(\ln 2)^2$; non-commuting $\alpha\to 0^+$ (limit \eqref{eq:sharp-time-limit}) vs.\ $x\to 0^-$ ($\mathcal{O}(\alpha(-\ln|x|+c)^{-4})$) \\
+\addlinespace
+(ii) Single-slot cyclic swap ($f_\alpha$ in slot $j$) & Conv.\ $j\in\{2,4\}$; div.\ $\alpha\le\frac{1}{2}$ ($j\in\{1,3\}$) & Conv.\ $j\in\{1,3\}$; div.\ $\alpha\le\frac{1}{2}$ ($j\in\{2,4\}$) & Sharp critical threshold $\alpha_c = \frac{1}{2}$; cyclic trace swap has one finite and one divergent correlator for $\alpha \le \frac{1}{2}$ \\
+\addlinespace
+(iii) Outer-slot $\omega_\alpha$ ($G_1$: slot 4; $G_2$: slot 1) & Convergent $\forall\,\alpha>0$ & Convergent $\forall\,\alpha>0$ & Both $\omega_\alpha(A_1B_2A_3B_4)$ and $\omega_\alpha(B_2A_3B_4A_1)$ remain finite at $x<0$ for all $\alpha>0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{High-precision comparison of normalized crossed-product trace defects $|\mathcal{R}_{\mathrm{Tr}}(x; g)|$ ($h_A = h_B = \frac{1}{2}$) across 13 clock families (\texttt{verify.py}, \texttt{M4}). Note the $|x| = 1.0 > |x|_c$, $a = 16.0$ undershoot ($0.457405 < 0.460322$) explained by \eqref{eq:one-over-a}--\eqref{eq:x-crit}, and the non-commuting $\alpha \to 0^+$ vs.\ $x \to 0^-$ behavior of symmetric Han--Hu weights.}
+\label{tab:clock-compare}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Clock Family & $|x| = 0.1$ & $|x| = 0.5$ & $|x| = 1.0$ \\
+\midrule
+Gaussian ($a = 0.05$, $\sigma_E = 0.2236$) & $0.1378277357$ & $0.3939101728$ & $0.5437449889$ \\
+Gaussian ($a = 0.25$, $\sigma_E = 0.5$) & $6.826267012\times 10^{-3}$ & $0.2076505391$ & $0.5243827627$ \\
+Gaussian ($a = 1.0$, $\sigma_E = 1.0$) & $2.382899475\times 10^{-5}$ & $0.07714824959$ & $0.4690069164$ \\
+Gaussian ($a = 16.0$, $\sigma_E = 4.0$) & $1.369937241\times 10^{-12}$ & $0.02048123422$ & $0.4574052292$ \\
+Sharp-time $a \to \infty$ limit ($h_A=h_B=\frac{1}{2}$) & $1.067727881\times 10^{-15}$ & $0.01686219084$ & $0.4603222126$ \\
+\midrule
+Band-limited $\cos^2$ ($W = 0.5$, $E_0 = 0$) & $0.1903196784$ & $0.4132458223$ & $0.5249753722$ \\
+Band-limited $C_0^\infty$ ($W = 0.5$, $E_0 = 0$) & $0.1632163005$ & $0.4064952861$ & $0.5368563810$ \\
+\midrule
+CLPW $E \ge 0$ Gaussian ($a = 0.1$, $E_0 = 0.0$) & $0.2302532404$ & $0.3960000426$ & $0.4732699072$ \\
+CLPW $E \ge 0$ Gaussian ($a = 0.1$, $E_0 = 1.0$) & $0.05576338147$ & $0.3288343915$ & $0.5532564800$ \\
+\midrule
+Han--Hu symmetric heavy clock ($\alpha = 0.8$) & $0.04628041270$ & $0.2635555418$ & $0.5372472840$ \\
+Han--Hu symmetric heavy clock ($\alpha = 0.5$) & $0.02255169539$ & $0.1996977094$ & $0.5247698461$ \\
+Han--Hu symmetric heavy clock ($\alpha = 0.2$) & $6.033419708\times 10^{-3}$ & $0.1079816116$ & $0.4932103822$ \\
+Han--Hu symmetric heavy clock ($\alpha = 0.05$) & $1.133536407\times 10^{-3}$ & $0.04357366016$ & $0.4682854576$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{High-Precision Numerical Verification Summary and Discussion}\label{sec:numerics}
+
+Every analytical claim in Theorems~\ref{thm:two-horizon}--\ref{thm:clock-bounds} and Tables~\ref{tab:phase-diagram}--\ref{tab:clock-compare} is independently verified in \texttt{verify.py} across four modules ($33 / 33$ assertions passed, $0$ failures, $0$ skipped):
+\begin{itemize}
+\item \texttt{M1\_Horizon\_and\_Legendre\_Exact} (10 checks): exact $[M,L,T]$ homogeneity, SymPy two-horizon identities, 65-digit Legendre PDE residual $\le 2.14\times 10^{-65}$ and $\ell=0\dots 10$ projections $\le 1.19\times 10^{-66}$, strict black-hole positivity across $\xi < \xi_0$, $\xi = \xi_0$ (elliptic $K$ agreement $< 10^{-60}$), and $\xi > \xi_0$, small-$\xi$ $c_2 = \frac{7}{3}-2\ln 2$, near-Nariai $\pm\frac{\pi^2}{6}\nu$ cancellation and NNLO $(\zeta(3)-\frac{7}{8})\mu^2$ accuracy ($2.23\times 10^{-7}$ at $\xi = 0.99$), Sfetsos $\mu = 1$ benchmark, $\mathrm{dS}_3$ contrast, and Table~\ref{tab:phase-diagram}.
+\item \texttt{M2\_Operator\_Smearing\_and\_SO3} (7 checks): Sobolev norm hierarchy \eqref{eq:sobolev-hierarchy}, sharp-cap linear $H^1$ growth ($2.012\times$) vs.\ vMF super-exponential convergence, 3D spatial-vs.-spectral quadrature ($6.48\times 10^{-8}$), $L_{\max} = 32 \to 64 \to 128$ convergence, strict cap sign checks, $\kappa_{\mathrm{crit}}(\xi)$ and smeared crossover map, and $SO(3)$ Haar average residual $7.01\times 10^{-46}$.
+\item \texttt{M3\_Exact\_Trace\_Defect\_and\_LambertW} (8 checks): SymPy Hadamard and $\bar{E}$-factorization identities, 40-digit direct 4D energy-basis Hankel quadrature vs.\ 1D transform ($2.27\times 10^{-42}$), anti-Hermiticity ($\operatorname{Re}\Delta_{\mathrm{Tr}} = 1.22\times 10^{-55}$), sharp-time limit convergence and Richardson verification of $C_1(z) = (z^2-5z+3)/8$ ($+3.375$ at $|x|=0.5$, $-0.125$ at $|x|=1.0$, $-0.40278$ at $|x|=1.5$), general $(h_A,h_B)\in\{(\frac{1}{2},\frac{1}{2}), (1,1), (\frac{1}{2},1), (\frac{3}{2},\frac{3}{2})\}$ Tricomi/Whittaker/Laguerre agreement ($< 2.87\times 10^{-57}$), narrow-band NLO and $|x|=2.0$ sign check, 50-digit Lambert-$W$ Table~\ref{tab:lambertw}, and resonant bandwidth peaks ($\sigma_E^{\max}(0.05) = 0.08557$, $\sigma_E^{\max}(0.5) = 0.16634$, $\sigma_E^{\max}(1.0) = 0.29143$).
+\item \texttt{M4\_BandLimited\_CLPW\_and\_HeavyClock} (8 checks): symbolic box slice volume $\frac{16}{3}W^3$ and $\bar{E}_{\min}$ identity, band-limited $\cos^2$ and $C_0^\infty$ $E_0$-shift invariance ($< 10^{-46}$) and narrow-box $\operatorname{sinc}^4$ check ($2.23\times 10^{-3}$), CLPW $E_0$-threshold recovery, direct-vs.-recurrence $W_\alpha$ agreement ($< 10^{-18}$) and $D_{\mathrm{HH}}(1) = 16(\ln 2)^2$ ($9.41\times 10^{-26}$), CLPW $|k|^3$ singularity ($1.44\times 10^{-5}$) and shifted-log inverse-quartic tail at $|x| = 10^{-6}$ (ratio $1.107$ vs.\ $0.465$ unshifted), exhaustive 15-ray 4-slot cone LP (Table~\ref{tab:hanhu-3way}), and 13-family Clock Comparison Table~\ref{tab:clock-compare}.
+\end{itemize}
+
+Together, these results show that 4D $\mathrm{SdS}_4$ anti-scrambling is neither uniformly destructive nor uniformly negligible: it is sharply organized in angle by the monotone critical curve $\Theta_*(\xi)$, in angular momentum by the $\ell=0$ vs.\ $\ell\ge 1$ spectral split, across horizons by the strictly positive black-hole kernel and $\kappa_b > \kappa_c$ amplification, and in clock energy by the interplay between analyticity (Lambert-$W$ super-exponential suppression) and sharp spectral cutoffs (inverse-quartic logarithmic tails and the $\alpha_c = \frac{1}{2}$ cyclic-swap threshold).
+
+\appendix
+\section{Primary-Source Convention Crosswalk}\label{app:comparisons}
+
+For transparency, we summarize the exact rendered-PDF equation and convention crosswalks against the primary literature (every comparison reflects evaluation under our locked conventions in \S\ref{subsec:conventions} and is flagged collegially for the authors' confirmation):
+\begin{itemize}
+\item \textbf{Sfetsos \cite{Sfe95}:} Classical $\mathrm{SdS}_4$ metric \cite[Eq.~(4.9), p.~14]{Sfe95}, branch $c = -\mu \in (-2,0)$ \cite[Eq.~(4.10), p.~14]{Sfe95}, shift integral \cite[Eq.~(4.11), p.~15]{Sfe95}, and $c=-1$ crossover $\theta_0 \approx 61.59^\circ$ (p.~15) vs.\ our 50-digit root $61.600491^\circ$.
+\item \textbf{Cui and Kolchmeyer \cite{CK26}:} $\mathrm{SdS}_4$ lapse \cite[Eqs.~(2.1)--(2.3), p.~9]{CK26}, unequal horizon temperatures \cite[fn.~19, p.~10]{CK26}, double-scaled eikonal S-matrix \cite[Eqs.~(2.16), (2.28), (2.32), (2.37), pp.~12--17]{CK26}, horizon labeling $H^+=\{V=0,U>0\}$, $H^-=\{U=0,V<0\}$ (p.~17), bosonic primary convention \cite[fn.~25, p.~18]{CK26}, $F_x(\lambda)$ \cite[Eq.~(2.71), p.~23]{CK26}, KMS/HSMI criteria \cite[Eqs.~(3.36)--(3.39), pp.~32--33]{CK26}, crossed-product OTOCs \cite[Eqs.~(3.119)--(3.127), pp.~49--50]{CK26} (Remark~\ref{rem:ck-sign}), and conical $\mathrm{dS}_3$ \cite[App.~C.2, Eqs.~(C.30)--(C.31), pp.~77--78]{CK26}.
+\item \textbf{Han and Hu \cite{HH26}:} Heavy-clock weight $f_\alpha(\hat\pi) = \alpha e^{(1-\alpha)\hat\pi}$ \cite[Eq.~(29), p.~8]{HH26}, state $\omega_\alpha$ \cite[Eq.~(30), p.~8]{HH26}, crossover/cutoff limits \cite[Eqs.~(33)--(34), p.~9]{HH26}, general weight \cite[Eq.~(35), p.~9]{HH26}, $\beta_{\mathrm{dS}} = 1$ normalization below \cite[Eq.~(37), p.~9]{HH26} ($\hat\pi = 2\pi E$ in our $\beta_c = 2\pi$ units), and Type $\mathrm{II}_1$ Theorem V.1 (p.~14).
+\item \textbf{CLPW \cite{CLPW22}, Chen--Penington \cite{CP24}, Chen--Xu \cite{CX25}, and Chandrasekaran--Flanagan \cite{CF26}:} Crossed-product algebra and $\Pi = \Theta(q)$ \cite[Eqs.~(2.5)--(2.14), printed pp.~14--16]{CLPW22}, split-wedge $\mathrm{SdS}_4$ Hilbert space \cite[\S 3.2, Eqs.~(3.17), (3.20), (3.22), pp.~33--36]{CP24}, $SO(1,d)$-covariant observer dressing \cite[Eqs.~(5.15)--(5.17), printed p.~27; \S 6, printed pp.~28--29]{CX25}, and gravitational Borchers--Wiesbrock HSMI \cite[\S 8.1--\S 8.2, Eq.~(8.67), pp.~73--86]{CF26}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{Sfe95} K.~Sfetsos, \emph{On Gravitational Shock Waves in Curved Spacetimes}, Nucl.\ Phys.\ B \textbf{436} (1995) 721--745, \href{https://arxiv.org/abs/hep-th/9408169}{arXiv:hep-th/9408169}.
+
+\bibitem{PG97} J.~Podolsk\'y and J.~B.~Griffiths, \emph{Impulsive waves in de Sitter and anti-de Sitter space-times generated by null particles with an arbitrary multipole structure}, Class.\ Quant.\ Grav.\ \textbf{15} (1998) 453--463, \href{https://arxiv.org/abs/gr-qc/9710049}{arXiv:gr-qc/9710049}.
+
+\bibitem{BH98} R.~Bousso and S.~W.~Hawking, \emph{(Anti-)Evaporation of Schwarzschild--de Sitter Black Holes}, Phys.\ Rev.\ D \textbf{57} (1998) 2436--2442, \href{https://arxiv.org/abs/hep-th/9709224}{arXiv:hep-th/9709224}.
+
+\bibitem{GW00} S.~Gao and R.~M.~Wald, \emph{Theorems on gravitational time delay and related issues}, Class.\ Quant.\ Grav.\ \textbf{17} (2000) 4999--5008, \href{https://arxiv.org/abs/gr-qc/0007021}{arXiv:gr-qc/0007021}.
+
+\bibitem{CLPW22} V.~Chandrasekaran, R.~Longo, G.~Penington, and E.~Witten, \emph{An Algebra of Observables for de Sitter Space}, JHEP \textbf{02} (2023) 082, \href{https://arxiv.org/abs/2206.10780}{arXiv:2206.10780}.
+
+\bibitem{CP24} C.-H.~Chen and G.~Penington, \emph{A clock is just a way to tell the time: gravitational algebras in cosmological spacetimes}, \href{https://arxiv.org/abs/2406.02116}{arXiv:2406.02116}.
+
+\bibitem{KPS25} J.~Kudler-Flam, K.~Prabhu, and G.~Satishchandran, \emph{Vacua and infrared radiation in de Sitter quantum field theory}, \href{https://arxiv.org/abs/2503.19957}{arXiv:2503.19957}.
+
+\bibitem{PT25} G.~Penington and E.~Tabor, \emph{The algebraic structure of gravitational scrambling}, \href{https://arxiv.org/abs/2508.21062}{arXiv:2508.21062}.
+
+\bibitem{CX25} B.~Chen and J.~Xu, \emph{An algebra for covariant observers in de Sitter space}, \href{https://arxiv.org/abs/2511.00622}{arXiv:2511.00622}.
+
+\bibitem{KKS26} M.~S.~Klinger, J.~Kudler-Flam, and G.~Satishchandran, \emph{Generalized Entropy is von Neumann Entropy II: The complete symmetry group and edge modes}, \href{https://arxiv.org/abs/2601.07910}{arXiv:2601.07910}.
+
+\bibitem{CF26} V.~Chandrasekaran and \'E.~\'E.~Flanagan, \emph{Subregion algebras in classical and quantum gravity}, \href{https://arxiv.org/abs/2601.07915}{arXiv:2601.07915}.
+
+\bibitem{STW26} X.~Shi, G.~J.~Turiaci, and C.-H.~Wu, \emph{The Fate of Nucleated Black Holes in de Sitter Quantum Gravity}, \href{https://arxiv.org/abs/2605.03015}{arXiv:2605.03015}.
+
+\bibitem{MNX26} A.~Milekhin, V.~Narovlansky, and J.~Xu, \emph{Out-of-time-ordered Correlators in de Sitter Revisited}, \href{https://arxiv.org/abs/2607.13137}{arXiv:2607.13137}.
+
+\bibitem{CK26} W.~Cui and D.~K.~Kolchmeyer, \emph{A de Sitter Anti-Scrambling Algebra}, \href{https://arxiv.org/abs/2607.13665}{arXiv:2607.13665}.
+
+\bibitem{CSTY26} Y.~Chen, D.~Stanford, H.~Tang, and Z.~Yang, \emph{Negative shocks versus static patch holography}, \href{https://arxiv.org/abs/2607.14042}{arXiv:2607.14042}.
+
+\bibitem{HZ26} D.~Harlow and Y.~Zhao, \emph{Anti-scrambling and euclidean folds from observer correlators in de Sitter space}, \href{https://arxiv.org/abs/2607.14215}{arXiv:2607.14215}.
+
+\bibitem{HH26} M.~Han and Y.~Hu, \emph{Semiclassical state on algebra of observables for de Sitter space and time reversal symmetry}, \href{https://arxiv.org/abs/2610.14175}{arXiv:2610.14175}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,95 @@
+========================================================================
+Reconciled Stage 4 Unified High-Precision Verification Suite
+Track: Path (A) -- sds-multipole-antiscrambling-clock-bounds
+Libraries: sympy=1.14.0, mpmath=1.3.0, scipy=1.18.1, numpy=2.5.5
+========================================================================
+
+=== M1_Horizon_and_Legendre_Exact ===
+  [PASS] M1_Horizon_and_Legendre_Exact::symbolic_MLT_dimensional_consistency | Lambda_rc2=1, Delta_Sc=1, eikonal_delta=1, sigma_E_phys=L**2*M/T**2, kappa_c_freq=1/T, G_mu=1
+  [PASS] M1_Horizon_and_Legendre_Exact::exact_algebraic_two_horizon_identities | lapse_factored_diff=0, dmu_dxi=-3*(2*xi + 1)/(xi**2 + xi + 1)**2, kappa_b_minus_kappa_c=(xi - 1)**2*(xi + 1)/(2*r_c*xi*(xi**2 + xi + 1)), xi0_eq_1_plus_sqrt13_over_6=exact
+  [PASS] M1_Horizon_and_Legendre_Exact::legendre_pde_and_monotonicity_50digit | max_pde_residual=2.1365027e-65, strictly_decreasing=True
+  [PASS] M1_Horizon_and_Legendre_Exact::legendre_projection_l0_to_l10_50digit | max_projection_residual=1.186946e-66, ell_range=0..10
+  [PASS] M1_Horizon_and_Legendre_Exact::bh_horizon_mehler_elliptic_positivity_and_projections | strictly_positive_all_xi=True, max_bh_projection_residual=2.3738919e-66, elliptic_xi0_diff=5.9347298e-67
+  [PASS] M1_Horizon_and_Legendre_Exact::limit_empty_dS_recoil_and_small_xi_c2 | c2_exact=0.94703897221344, c2_diff_at_1e-8=-1.3656711e-10, c3_est_at_1e-8=-0.01365671122
+  [PASS] M1_Horizon_and_Legendre_Exact::limit_near_nariai_cancellation_nnlo_and_digamma | pi2_over_6_cancelled=True, rel_err_NNLO_at_xi_0.99=2.2250962e-7, digamma_err_over_th2_at_xi_0.99=-0.085850084, target_minus_1_over_12=-0.083333333
+  [PASS] M1_Horizon_and_Legendre_Exact::sfetsos_mu1_benchmark_50digit | xi_mu1=0.36602540378443864676, nu_mu1=0.6180339887498948482, theta_star_exact_deg=61.60049128178420273944275, series_check_at_root=1.49542e-13, comparison_residual_vs_61.59deg=0.0104913
+  [PASS] M1_Horizon_and_Legendre_Exact::ds3_conical_crossover_dimensional_contrast | critical_alpha=pi, ds3_cap_vanishes_for_alpha_le_pi=True
+  [PASS] M1_Horizon_and_Legendre_Exact::table1_19pt_phase_diagram_strict_monotonicity | points=19, theta_star_xi_0.01_deg=89.42161676, theta_star_xi_0.99_rad=3.280019024e-22
+
+=== M2_Operator_Smearing_and_SO3 ===
+  [PASS] M2_Operator_Smearing_and_SO3::sobolev_operator_norm_hierarchy | mu_1.0_M_L2=1.0, mu_1.0_M_Hm12=1.732050808, mu_1.0_M_Hm1=3.0
+  [PASS] M2_Operator_Smearing_and_SO3::sharp_cap_H1_divergence_vs_vmf_smoothness | sharp_cap_H1_ratio_200_over_100=2.01177, vmf_H1_diff_100_200=0.0, sharp_cap_Q_mu_diff_100_200=2.20201e-6
+  [PASS] M2_Operator_Smearing_and_SO3::spatial_quadrature_vs_spectral_vmf | Q_spectral=-0.20351421486826, Q_spatial_3d=-0.2035142797, residual=6.484e-08
+  [PASS] M2_Operator_Smearing_and_SO3::H_minus_half_truncation_convergence_32_64_128 | vmf_diff_32_64=7.00317e-22, vmf_diff_64_128=0.0, sharp_diff_32_64=0.000161894, sharp_diff_64_128=2.43978e-5
+  [PASS] M2_Operator_Smearing_and_SO3::uniform_scrambling_cap_vs_antiscrambling_zone | xi_tested=0.2, 0.5, 0.8, all_signs_strict=True
+  [PASS] M2_Operator_Smearing_and_SO3::smeared_crossover_angle_and_kappa_crit | kappa_crit_xi_0.2=1.203773893, kappa_crit_xi_0.5=3.624402934, kappa_crit_xi_0.75=32.47102595
+  [PASS] M2_Operator_Smearing_and_SO3::mixed_sign_threshold_and_SO3_multipole_split | c10_crit_xi_0.5=1.3187832229708, Q_at_crit=2.18953e-47, SO3_haar_avg_residual=7.00649e-46, x0_neg_xl_pos_all_xi=True
+
+=== M3_Exact_Trace_Defect_and_LambertW ===
+  [PASS] M3_Exact_Trace_Defect_and_LambertW::symbolic_hadamard_subtraction_and_Ebar_factorization | det_H=16, Ebar_integral_exact=True, pointwise_anti_herm_err=7.88483e-46, euler_reflection_err=5.60519e-45
+  [PASS] M3_Exact_Trace_Defect_and_LambertW::direct_E1E2E3E4_vs_1D_transform_40digit | a=0.005, x_abs=0.5, N_E=83, Im_R_1D=-0.2976855219363827746134, Im_R_4D=-0.2976855219363827746134, residual=2.271344e-42
+  [PASS] M3_Exact_Trace_Defect_and_LambertW::anti_hermiticity_conjugation_and_Ebar_factorization | Re_Delta_Tr=1.2234946e-55, G1_conj_minus_G2=1.2251529e-55, G1_minus_G2_vs_R_1D=1.7349787e-47, Ebar_factorization_rel_res=2.1113276e-56
+  [PASS] M3_Exact_Trace_Defect_and_LambertW::barnes_sharp_time_limit_and_1_over_a_undershoot | x_crit=0.929632483, C1_x0.5_exact_vs_rich=3.375 vs 3.37513242122, C1_x1.0_exact_vs_rich=-0.125 vs -0.124962924033, x1_a16_abs_R=0.4574052292, x1_sharp_time_limit=0.4603222126
+  [PASS] M3_Exact_Trace_Defect_and_LambertW::general_hA_hB_tricomi_whittaker_laguerre_50digit | two_gamma_rel_res=3.38728e-57, max_MB_residual=2.8675654e-57, pairs_verified=4
+  [PASS] M3_Exact_Trace_Defect_and_LambertW::narrow_band_a_to_0_asymptotic_and_x_gt_1_sign | c1_exact=-38.309745, rel_residual_NLO_a1e-5=1.8059314e-7, x2_rel_err_minus_lnx=0.000651532, x2_rel_err_abs_lnx=0.00120548
+  [PASS] M3_Exact_Trace_Defect_and_LambertW::lambertw_master_action_and_table3_50digit | direct_u_vs_trap_rel_res=3.63287e-47, a1_x1e4_S_eff=133.52657839, a1_x1e4_ratio_to_naive=4.596109895e+16, a1_x1e4_ratio_to_Seff=9.3223115, a1_x1e4_ratio_to_bound=0.05694039467
+  [PASS] M3_Exact_Trace_Defect_and_LambertW::resonant_clock_bandwidth_peak_sigma_max | sigma_max_x0.05=0.0855663943417, ratio_shifted_x0.05=1.0859294, sigma_max_x0.5=0.166337651236, sigma_max_x1.0=0.291425092391
+
+=== M4_BandLimited_CLPW_and_HeavyClock ===
+  [PASS] M4_BandLimited_CLPW_and_HeavyClock::symbolic_box_slice_volume_and_Ebar_min_identity | vol3_exact=16*W**3/3, narrow_box_prefactor=-3*I*W, Ebar_min_max_err=8.88e-16
+  [PASS] M4_BandLimited_CLPW_and_HeavyClock::band_limited_cos_Cinf_and_narrow_box_bounds | cos_E0_shift_residual=0.0, cinf_E0_shift_residual=1.6421466e-47, boltzmann_scaling_res=1.0691059e-50, cos_W0.5_bound=7.7935753, narrow_box_sinc4_rel_err=0.00223257
+  [PASS] M4_BandLimited_CLPW_and_HeavyClock::clpw_positive_energy_cutoff_and_threshold_recovery | Gauss_a0.1_x0.5=0.327231360951, CLPW_E0_x0.5=0.396000042567, CLPW_E1_x0.5=0.328834391514, dev_E2_vs_Gauss=2.16787e-7, boundary_tail_scale=4.21607e-8
+  [PASS] M4_BandLimited_CLPW_and_HeavyClock::hanhu_direct_vs_recurrence_and_D_HH_1_closed_form | max_W_rel_diff=1.93794e-21, D_HH_1_exact=7.6872482226912, D_HH_1_rel_err=9.40568e-26, D_HH_0_rel_err=2.01684e-19
+  [PASS] M4_BandLimited_CLPW_and_HeavyClock::clpw_k3_singularity_and_shifted_log_inv_quartic_tail | a3_rel_err=1.44309e-5, x1e6_ratio_bare=0.46456656, x1e6_ratio_shifted=1.1071011
+  [PASS] M4_BandLimited_CLPW_and_HeavyClock::hanhu_single_slot_15ray_cone_LP_and_alpha_c_half | alpha_c=1/2, G1_conv_slots_x_neg=2,4, G2_conv_slots_x_neg=1,3, outer_omega_alpha_both_conv_all_alpha=True
+  [PASS] M4_BandLimited_CLPW_and_HeavyClock::hanhu_heavy_clock_monotonicity_bounds_and_floor_convergence | W0_1d_rel_res=2.70603e-46, alpha_0.05_x1.0_ratio_to_limit=1.017299285, alpha_0.05_x0.5_abs_R=0.0435736601, alpha_0.05_x0.1_abs_R=0.0011335364
+  [PASS] M4_BandLimited_CLPW_and_HeavyClock::table2_clock_comparison_completeness | rows=13, x_columns=0.1, 0.5, 1.0
+
+--- TABLE 1: 4D SdS_4 19-Point Scrambling Phase Diagram ---
+        xi       mu(xi)     mu_b(xi)       nu(xi)        Theta*(deg)        Theta*(rad)       G_mu(-1)
+  0.010000   1.97000297  -0.99970300   0.98996744        89.42161676        1.560701635    -7.93323363
+  0.020000   1.94002352  -0.99882399   0.97987281        88.83238455        1.550417593    -3.95636480
+  0.050000   1.85035629  -0.99287411   0.94926060        86.99959272        1.518429341    -1.57501817
+  0.100000   1.70270270  -0.97297297   0.89739139        83.72756292        1.461321648    -0.78913989
+  0.150000   1.55863539  -0.94243070   0.84485516         80.1820823        1.399441337    -0.53380945
+  0.200000   1.41935484  -0.90322581   0.79203515        76.35958007        1.332726088    -0.41129068
+  0.250000   1.28571429  -0.85714286   0.73923940        72.25472556        1.261082861    -0.34218344
+  0.300000   1.15827338  -0.80575540   0.68670695        67.86054075        1.184389868    -0.30017367
+  0.366025   1.00000000  -0.73205081   0.61803399        61.60049128        1.075131394    -0.26823101
+  0.400000   0.92307692  -0.69230769   0.58308676        58.17026043        1.015262571    -0.25876541
+  0.500000   0.71428571  -0.57142857   0.48198051        47.22244578       0.8241871598    -0.25040112
+  0.600000   0.53061224  -0.44897959   0.38352263        35.01032758       0.6110454884    -0.26772518
+  0.700000   0.36986301  -0.32876712   0.28731380        21.80509989       0.3805707867    -0.31848974
+  0.750000   0.29729730  -0.27027027   0.23979544        15.14871828       0.2643950114    -0.36545513
+  0.800000   0.22950820  -0.21311475   0.19246530        8.900469073       0.1553424903    -0.43977526
+  0.850000   0.16618076  -0.15743440   0.14512073        3.747981222      0.06541461262    -0.56782080
+  0.900000   0.10701107  -0.10332103   0.09750403       0.6872122512      0.01199411644    -0.82904979
+  0.950000   0.05170903  -0.05083260   0.04928046     0.004508868704     7.869460443e-5    -1.62125629
+  0.990000   0.01006700  -0.01003333   0.00996765    1.879312468e-20    3.280019024e-22    -7.98488123
+
+--- TABLE 2: Clock-Bandwidth / Non-Traciality Comparison (|R_Tr|) ---
+Clock Family                                          |x| = 0.1          |x| = 0.5          |x| = 1.0
+Gaussian (a=0.05, sigma_E=0.2236)                  0.1378277357       0.3939101728       0.5437449889
+Gaussian (a=0.25, sigma_E=0.5)                   0.006826267012       0.2076505391       0.5243827627
+Gaussian (a=1.0, sigma_E=1.0)                    2.382899475e-5      0.07714824959       0.4690069164
+Gaussian (a=16.0, sigma_E=4.0)                  1.369937241e-12      0.02048123422       0.4574052292
+Sharp-time a -> inf limit (hA=hB=1/2)           1.067727881e-15      0.01686219084       0.4603222126
+Band-limited cos^2 (W=0.5, E0=0)                   0.1903196784       0.4132458223       0.5249753722
+Band-limited C_0^inf (W=0.5, E0=0)                 0.1632163005       0.4064952861        0.536856381
+CLPW E>=0 Gaussian (a=0.1, E0=0.0)                 0.2302532404       0.3960000426       0.4732699072
+CLPW E>=0 Gaussian (a=0.1, E0=1.0)                0.05576338147       0.3288343915         0.55325648
+Han-Hu symmetric heavy clock (alpha=0.8)           0.0462804127       0.2635555418        0.537247284
+Han-Hu symmetric heavy clock (alpha=0.5)          0.02255169539       0.1996977094       0.5247698461
+Han-Hu symmetric heavy clock (alpha=0.2)         0.006033419708       0.1079816116       0.4932103822
+Han-Hu symmetric heavy clock (alpha=0.05)        0.001133536407      0.04357366016       0.4682854576
+
+--- TABLE 3: Fixed-a Lambert-W Saddle Action vs. Naive 2a(ln|x|)^2 (a = 1.0) ---
+     |x|                   |R_Tr|        S_eff   2(ln|x|)^2   |R|/e^{-naive}  |R|/e^{-Seff}    |R|/Bound
+    0.05 0.000000101108250137507320388353   18.5440920   17.9488237      6.307564322    11.43887811 0.3717194884
+    0.01 1.60909736554742179065242e-15   36.4675034   42.4151848      4238.996595    11.07179008 0.1996449427
+   0.001 8.93983546943367628176335e-33   76.1150716   95.4341659     2499546382.0    10.17853144 0.09865023925
+    1e-4 9.54261557198737223863716e-58   133.526578   169.660739  4.596109895e+16      9.3223115 0.05694039467
+
+========================================================================
+VERIFICATION SUMMARY: 33/33 PASSED, 0 FAILED, 0 SKIPPED
+========================================================================
